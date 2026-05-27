@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0A1628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ivonne €85K">
+<title>Ivonne · Roadmap €85K · 2026-2027</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Ivonne €85K Roadmap","short_name":"€85K","start_url":".","display":"standalone","background_color":"%230A1628","theme_color":"%230A1628","icons":[{"src":"data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22><rect width=%22192%22 height=%22192%22 rx=%2240%22 fill=%22%230A1628%22/><text x=%2296%22 y=%22130%22 font-size=%22100%22 text-anchor=%22middle%22>🐾</text></svg>","sizes":"192x192","type":"image/svg+xml"}]}'>
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%230A1628'/><text x='96' y='130' font-size='100' text-anchor='middle'>🐾</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-deep: #0A1628;
+  --bg-mid: #142847;
+  --bg-card: #1A2F52;
+  --bg-elev: #243A66;
+  --blue-neon: #00D4FF;
+  --blue-bright: #4A9EFF;
+  --yellow-neon: #FFE94A;
+  --yellow-warm: #FFD24A;
+  --pastel-pink: #FFB5D8;
+  --pastel-mint: #A8F5D0;
+  --pastel-lav: #C8B5FF;
+  --pastel-peach: #FFC9A8;
+  --text-bright: #F0F6FF;
+  --text-soft: #B8C8E0;
+  --text-mute: #7A8AAB;
+  --success: #4ADE80;
+  --warn: #FFB84A;
+  --danger: #FF6B9C;
+  --border: rgba(74, 158, 255, 0.15);
+  --glow-blue: 0 0 20px rgba(0, 212, 255, 0.3);
+  --glow-yellow: 0 0 20px rgba(255, 233, 74, 0.3);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:contain}
+body{
+  background:var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0,212,255,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 110%, rgba(255,233,74,0.08) 0%, transparent 60%);
+  background-attachment:fixed;
+  color:var(--text-bright);
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  min-height:100vh;
+  padding-bottom:calc(80px + env(safe-area-inset-bottom));
+  -webkit-font-smoothing:antialiased;
+}
+
+/* HEADER */
+.header{
+  padding:20px 18px 16px;
+  padding-top:calc(20px + env(safe-area-inset-top));
+  background:linear-gradient(180deg, rgba(20,40,71,0.95) 0%, rgba(10,22,40,0) 100%);
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.greeting{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.greeting-text{font-family:'Space Grotesk',sans-serif}
+.greeting-text .hi{font-size:13px;color:var(--text-soft);font-weight:500}
+.greeting-text .name{font-size:22px;font-weight:700;letter-spacing:-0.5px;
+  background:linear-gradient(135deg, var(--blue-neon) 0%, var(--yellow-neon) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.streak{display:flex;align-items:center;gap:6px;background:rgba(255,184,74,0.15);
+  border:1px solid rgba(255,184,74,0.3);padding:6px 12px;border-radius:100px;
+  font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--warn)}
+
+.xp-bar{background:rgba(255,255,255,0.06);height:8px;border-radius:100px;overflow:hidden;
+  border:1px solid var(--border);position:relative}
+.xp-fill{height:100%;background:linear-gradient(90deg, var(--blue-neon), var(--yellow-neon));
+  border-radius:100px;transition:width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow:var(--glow-blue);position:relative}
+.xp-fill::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation:shimmer 2s ease-in-out infinite}
+@keyframes shimmer{0%,100%{transform:translateX(-100%)}50%{transform:translateX(100%)}}
+
+.xp-info{display:flex;justify-content:space-between;margin-top:6px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-mute)}
+.level{color:var(--blue-neon);font-weight:600}
+
+/* SECTION */
+.section{padding:0 18px;margin-bottom:24px}
+.section-title{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:2px;color:var(--text-mute);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px}
+.section-title::after{content:'';flex:1;height:1px;
+  background:linear-gradient(90deg, var(--border), transparent)}
+
+/* CARD */
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;
+  padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.card.glow-blue{box-shadow:0 0 30px rgba(0,212,255,0.12)}
+.card.glow-yellow{box-shadow:0 0 30px rgba(255,233,74,0.12)}
+
+/* TASK */
+.task{display:flex;gap:12px;padding:14px;background:var(--bg-card);
+  border:1px solid var(--border);border-radius:14px;margin-bottom:8px;
+  cursor:pointer;transition:all 0.2s;position:relative;overflow:hidden}
+.task:active{transform:scale(0.98)}
+.task.done{opacity:0.55;border-color:rgba(74,222,128,0.3);background:rgba(74,222,128,0.05)}
+.task.done .task-title{text-decoration:line-through;color:var(--text-soft)}
+.checkbox{width:24px;height:24px;border:2px solid var(--blue-bright);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all 0.2s;background:transparent;margin-top:2px}
+.checkbox.checked{background:var(--success);border-color:var(--success);
+  box-shadow:0 0 16px rgba(74,222,128,0.4)}
+.checkbox.checked::after{content:'✓';color:var(--bg-deep);font-weight:800;font-size:16px}
+.task-body{flex:1;min-width:0}
+.task-title{font-weight:600;font-size:14px;color:var(--text-bright);margin-bottom:3px;
+  line-height:1.35}
+.task-meta{font-size:11px;color:var(--text-mute);display:flex;gap:10px;flex-wrap:wrap;
+  align-items:center;margin-top:4px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 7px;border-radius:5px;
+  font-weight:600;letter-spacing:0.5px}
+.tag-xp{background:rgba(255,233,74,0.15);color:var(--yellow-neon)}
+.tag-cash{background:rgba(74,222,128,0.15);color:var(--success)}
+.tag-time{background:rgba(0,212,255,0.12);color:var(--blue-neon)}
+.tag-prio{background:rgba(255,107,156,0.15);color:var(--danger)}
+
+/* BOTTOM NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(20,40,71,0.95);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);display:flex;justify-content:space-around;
+  padding:10px 4px;padding-bottom:calc(10px + env(safe-area-inset-bottom));z-index:100}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 4px;border-radius:12px;cursor:pointer;transition:all 0.2s;
+  color:var(--text-mute);max-width:80px}
+.nav-item.active{color:var(--blue-neon)}
+.nav-item.active .nav-icon{filter:drop-shadow(0 0 8px rgba(0,212,255,0.6))}
+.nav-icon{font-size:22px;line-height:1}
+.nav-label{font-size:10px;font-family:'Space Grotesk',sans-serif;font-weight:600;
+  letter-spacing:0.5px}
+
+/* PAGES */
+.page{display:none;animation:fadeIn 0.3s ease-out}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* MONEY CARDS */
+.money-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.money-card{background:var(--bg-card);border:1px solid var(--border);
+  border-radius:14px;padding:14px;position:relative;overflow:hidden}
+.money-card .label{font-size:10px;color:var(--text-mute);text-transform:uppercase;
+  letter-spacing:1.5px;font-weight:600;margin-bottom:6px}
+.money-card .value{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;
+  line-height:1}
+.money-card .delta{font-size:11px;margin-top:6px;font-family:'JetBrains Mono',monospace;
+  font-weight:500}
+.money-card.income{border-color:rgba(74,222,128,0.3)}
+.money-card.income .value{color:var(--success)}
+.money-card.expense{border-color:rgba(255,107,156,0.3)}
+.money-card.expense .value{color:var(--danger)}
+.money-card.gap .value{color:var(--warn)}
+.money-card.gap{border-color:rgba(255,184,74,0.3)}
+.money-card.goal .value{color:var(--blue-neon)}
+.money-card.goal{border-color:rgba(0,212,255,0.3)}
+
+/* QUARTER */
+.quarter{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;
+  padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.quarter::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg, var(--blue-neon), var(--yellow-neon))}
+.quarter.locked{opacity:0.5}
+.quarter.locked::before{background:var(--text-mute)}
+.quarter.current::before{background:linear-gradient(180deg, var(--yellow-neon), var(--pastel-pink));
+  box-shadow:0 0 16px rgba(255,233,74,0.4)}
+.quarter-header{display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:10px;padding-left:8px}
+.quarter-q{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;
+  color:var(--blue-neon);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.quarter-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;
+  color:var(--text-bright);line-height:1.25}
+.quarter-badge{font-family:'JetBrains Mono',monospace;font-size:11px;
+  background:rgba(255,233,74,0.15);color:var(--yellow-neon);padding:4px 10px;
+  border-radius:100px;font-weight:600;white-space:nowrap;margin-left:8px}
+.quarter-objective{font-size:13px;color:var(--text-soft);padding-left:8px;
+  margin-bottom:12px;line-height:1.5}
+.kpi-list{padding-left:8px;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.kpi-item{display:flex;justify-content:space-between;font-size:13px;align-items:center;
+  padding:8px 12px;background:rgba(0,212,255,0.06);border-radius:8px}
+.kpi-label{color:var(--text-soft)}
+.kpi-target{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--blue-neon);
+  font-size:12px}
+
+/* GOAL */
+.goal-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;
+  padding:18px;margin-bottom:12px;position:relative;overflow:hidden}
+.goal-card.priority{border-color:var(--yellow-neon);box-shadow:var(--glow-yellow)}
+.goal-card.priority::after{content:'⭐ PRIORIDAD';position:absolute;top:14px;right:14px;
+  font-family:'Space Grotesk',sans-serif;font-size:9px;letter-spacing:1.5px;font-weight:700;
+  color:var(--yellow-neon)}
+.goal-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.goal-icon{width:46px;height:46px;border-radius:14px;background:rgba(0,212,255,0.12);
+  display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.goal-card.priority .goal-icon{background:rgba(255,233,74,0.18)}
+.goal-body{flex:1;min-width:0}
+.goal-title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;
+  margin-bottom:3px;line-height:1.25}
+.goal-deadline{font-size:11px;color:var(--text-mute);font-family:'JetBrains Mono',monospace}
+.goal-progress{margin-top:14px}
+.goal-progress-bar{background:rgba(255,255,255,0.06);height:10px;border-radius:100px;
+  overflow:hidden;border:1px solid var(--border)}
+.goal-progress-fill{height:100%;background:linear-gradient(90deg, var(--blue-neon), var(--pastel-mint));
+  border-radius:100px;transition:width 0.8s ease-out}
+.goal-card.priority .goal-progress-fill{background:linear-gradient(90deg, var(--yellow-neon), var(--pastel-peach))}
+.goal-progress-text{display:flex;justify-content:space-between;margin-top:7px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-soft)}
+.goal-current{color:var(--text-bright);font-weight:600}
+.goal-update-btn{margin-top:12px;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);
+  color:var(--blue-neon);padding:10px;border-radius:10px;width:100%;cursor:pointer;
+  font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;transition:all 0.2s}
+.goal-update-btn:active{transform:scale(0.97);background:rgba(0,212,255,0.2)}
+
+/* KIT */
+.kit-section{margin-bottom:18px}
+.kit-block{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;
+  padding:14px;margin-bottom:10px}
+.kit-title{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;
+  margin-bottom:8px;display:flex;align-items:center;gap:8px;color:var(--text-bright)}
+.kit-desc{font-size:13px;color:var(--text-soft);margin-bottom:12px;line-height:1.5}
+.prompt-box{background:var(--bg-deep);border:1px solid var(--border);border-radius:10px;
+  padding:12px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.55;
+  color:var(--text-soft);max-height:160px;overflow-y:auto;white-space:pre-wrap;
+  word-break:break-word;-webkit-overflow-scrolling:touch}
+.copy-btn{margin-top:8px;background:var(--blue-bright);color:var(--bg-deep);border:none;
+  padding:9px 14px;border-radius:8px;font-family:'Space Grotesk',sans-serif;font-weight:700;
+  font-size:12px;cursor:pointer;transition:all 0.2s;width:100%;letter-spacing:0.5px}
+.copy-btn:active{transform:scale(0.97)}
+.copy-btn.copied{background:var(--success);color:var(--bg-deep)}
+
+/* DOUBT */
+.doubt-item{background:var(--bg-card);border-left:3px solid var(--pastel-pink);
+  border-radius:0 12px 12px 0;padding:14px;margin-bottom:10px}
+.doubt-question{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;
+  margin-bottom:8px;color:var(--pastel-pink)}
+.doubt-answer{font-size:13px;color:var(--text-soft);line-height:1.55}
+
+/* MANIFESTO */
+.manifesto{background:linear-gradient(135deg, rgba(0,212,255,0.1), rgba(255,233,74,0.08));
+  border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:18px;
+  position:relative;overflow:hidden}
+.manifesto::before{content:'';position:absolute;top:-50%;right:-30%;width:300px;height:300px;
+  background:radial-gradient(circle, rgba(255,233,74,0.15) 0%, transparent 60%);
+  pointer-events:none}
+.manifesto-title{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:2px;color:var(--yellow-neon);text-transform:uppercase;margin-bottom:10px;
+  position:relative}
+.manifesto-text{font-size:14px;line-height:1.6;color:var(--text-bright);position:relative;
+  font-style:italic}
+.manifesto-text strong{color:var(--blue-neon);font-style:normal;font-weight:700}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(10,22,40,0.85);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);z-index:200;display:none;align-items:center;
+  justify-content:center;padding:20px;animation:fadeIn 0.3s}
+.modal.show{display:flex}
+.modal-content{background:var(--bg-card);border:1px solid var(--blue-neon);border-radius:24px;
+  padding:30px 22px;max-width:340px;width:100%;text-align:center;position:relative;
+  box-shadow:0 0 60px rgba(0,212,255,0.4);animation:popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)}
+@keyframes popIn{from{transform:scale(0.7) translateY(20px);opacity:0}
+  to{transform:scale(1) translateY(0);opacity:1}}
+.modal-emoji{font-size:60px;line-height:1;margin-bottom:14px;
+  animation:bounce 0.6s ease-out;display:inline-block}
+@keyframes bounce{0%{transform:scale(0)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+.modal-title{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;
+  margin-bottom:8px;background:linear-gradient(135deg, var(--blue-neon), var(--yellow-neon));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.modal-text{font-size:14px;color:var(--text-soft);margin-bottom:18px;line-height:1.5}
+.modal-stats{display:flex;justify-content:center;gap:18px;margin-bottom:20px}
+.modal-stat{display:flex;flex-direction:column}
+.modal-stat .num{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;
+  color:var(--yellow-neon)}
+.modal-stat .lbl{font-size:10px;color:var(--text-mute);text-transform:uppercase;
+  letter-spacing:1px;margin-top:2px;font-weight:600}
+.modal-btn{background:linear-gradient(135deg, var(--blue-neon), var(--blue-bright));
+  color:var(--bg-deep);border:none;padding:13px 28px;border-radius:12px;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;cursor:pointer;
+  width:100%;letter-spacing:0.5px;transition:all 0.2s}
+.modal-btn:active{transform:scale(0.97)}
+
+/* CONFETTI */
+.confetti{position:fixed;width:10px;height:10px;pointer-events:none;z-index:300;
+  border-radius:2px}
+
+/* PROMPT MODAL */
+.input-modal-content{padding:24px 22px}
+.input-modal-content input{width:100%;background:var(--bg-deep);border:1px solid var(--border);
+  color:var(--text-bright);padding:14px;border-radius:10px;font-size:16px;
+  font-family:'Space Grotesk',sans-serif;margin-bottom:14px;outline:none}
+.input-modal-content input:focus{border-color:var(--blue-neon);
+  box-shadow:0 0 0 3px rgba(0,212,255,0.15)}
+.modal-btn-row{display:flex;gap:8px;margin-top:8px}
+.modal-btn.secondary{background:rgba(255,255,255,0.08);color:var(--text-bright);
+  border:1px solid var(--border)}
+
+/* WEEK CALENDAR */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:14px}
+.day{aspect-ratio:1;background:var(--bg-card);border:1px solid var(--border);
+  border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:10px;color:var(--text-mute);position:relative;cursor:pointer}
+.day .dnum{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;
+  color:var(--text-bright);margin-top:2px}
+.day.today{background:linear-gradient(135deg, var(--blue-neon), var(--blue-bright));
+  border-color:var(--blue-neon);box-shadow:var(--glow-blue)}
+.day.today .dnum,.day.today{color:var(--bg-deep)}
+.day.completed::after{content:'';position:absolute;bottom:5px;width:5px;height:5px;
+  background:var(--success);border-radius:50%}
+
+/* NUMBER CARD */
+.number-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;
+  border-bottom:1px solid var(--border);font-size:13px}
+.number-row:last-child{border-bottom:none}
+.number-row.total{padding-top:14px;font-weight:700;font-size:14px}
+.number-label{color:var(--text-soft)}
+.number-value{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--text-bright)}
+.number-value.positive{color:var(--success)}
+.number-value.negative{color:var(--danger)}
+
+/* SCENARIOS */
+.scenario{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;
+  padding:14px;margin-bottom:10px;border-left:3px solid var(--warn)}
+.scenario-trigger{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;
+  color:var(--warn);margin-bottom:6px}
+.scenario-action{font-size:13px;color:var(--text-soft);line-height:1.55}
+
+/* MINI PROGRESS */
+.mini-progress{display:flex;align-items:center;gap:8px;margin-top:4px}
+.mini-progress-bar{flex:1;height:4px;background:rgba(255,255,255,0.06);border-radius:100px;
+  overflow:hidden}
+.mini-progress-fill{height:100%;background:var(--blue-neon);border-radius:100px}
+.mini-progress-text{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-mute)}
+
+/* FAB INSTALL */
+.install-hint{background:linear-gradient(135deg, rgba(255,233,74,0.12), rgba(0,212,255,0.08));
+  border:1px solid rgba(255,233,74,0.3);border-radius:12px;padding:12px 14px;
+  font-size:12px;color:var(--text-soft);margin-bottom:14px;display:none}
+.install-hint strong{color:var(--yellow-neon)}
+.install-hint.show{display:block}
+
+/* PHASE TOGGLE */
+.phase-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.phase-tabs::-webkit-scrollbar{display:none}
+.phase-tab{background:var(--bg-card);border:1px solid var(--border);color:var(--text-mute);
+  padding:8px 14px;border-radius:100px;font-family:'Space Grotesk',sans-serif;
+  font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;
+  transition:all 0.2s}
+.phase-tab.active{background:var(--blue-neon);color:var(--bg-deep);border-color:var(--blue-neon)}
+
+/* EMERGENCY */
+.emergency-card{background:linear-gradient(135deg, rgba(255,107,156,0.12), rgba(255,184,74,0.08));
+  border:1px solid rgba(255,107,156,0.3);border-radius:14px;padding:14px;margin-bottom:12px}
+.emergency-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;
+  color:var(--danger);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.emergency-text{font-size:13px;color:var(--text-soft);line-height:1.5}
+
+.empty-state{text-align:center;padding:40px 20px;color:var(--text-mute)}
+.empty-state .emoji{font-size:48px;margin-bottom:12px}
+
+/* SMALL TWEAKS */
+@media(min-width:480px){
+  body{max-width:480px;margin:0 auto;border-left:1px solid var(--border);
+    border-right:1px solid var(--border);min-height:100vh}
+  .nav{max-width:480px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="greeting">
+    <div class="greeting-text">
+      <div class="hi" id="greeting-hi">¡Hola, fuerza!</div>
+      <div class="name">Ivonne ✨</div>
+    </div>
+    <div class="streak" id="streak-display">🔥 <span id="streak-num">0</span></div>
+  </div>
+  <div class="xp-bar">
+    <div class="xp-fill" id="xp-fill" style="width:0%"></div>
+  </div>
+  <div class="xp-info">
+    <span class="level">Nivel <span id="level-num">1</span> · <span id="level-name">Despierta</span></span>
+    <span><span id="xp-current">0</span> / <span id="xp-next">100</span> XP</span>
+  </div>
+</div>
+
+<!-- PAGE: HOY -->
+<div class="page active" id="page-hoy">
+  <div class="section">
+    <div class="manifesto">
+      <div class="manifesto-title">Tu norte 🌟</div>
+      <div class="manifesto-text">
+        <strong>Cada día que facturas, te acercas a la libertad.</strong> No vendes tiempo: vendes la calma de tu mamá, el sueldo digno de Aleyda, la operación de octubre, y tu vida sin deudas. Una hora facturada hoy es una semana de tranquilidad mañana.
+      </div>
+    </div>
+  </div>
+
+  <div class="install-hint" id="install-hint">
+    💡 <strong>Pro tip:</strong> En tu iPhone, dale a "Compartir" → "Añadir a pantalla de inicio" para instalarla como app.
+  </div>
+
+  <div class="section">
+    <div class="section-title">📅 Esta semana</div>
+    <div class="week" id="week-calendar"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🎯 Tareas de hoy</div>
+    <div id="today-tasks"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">💎 Acción que mueve la aguja HOY</div>
+    <div class="card glow-yellow" id="daily-focus"></div>
+  </div>
+</div>
+
+<!-- PAGE: QUEST -->
+<div class="page" id="page-quest">
+  <div class="section">
+    <div class="section-title">🗺️ Plan trimestral</div>
+    <div class="phase-tabs" id="phase-tabs">
+      <div class="phase-tab active" data-q="q3-2026">Q3 26</div>
+      <div class="phase-tab" data-q="q4-2026">Q4 26</div>
+      <div class="phase-tab" data-q="q1-2027">Q1 27</div>
+      <div class="phase-tab" data-q="q2-2027">Q2 27</div>
+      <div class="phase-tab" data-q="q3-2027">Q3 27</div>
+      <div class="phase-tab" data-q="q4-2027">Q4 27</div>
+    </div>
+    <div id="quarters-content"></div>
+  </div>
+</div>
+
+<!-- PAGE: MONEY -->
+<div class="page" id="page-money">
+  <div class="section">
+    <div class="section-title">💰 Foto financiera real</div>
+    <div class="money-grid">
+      <div class="money-card income">
+        <div class="label">Ingresos /mes</div>
+        <div class="value">€<span id="income-month">2.500</span></div>
+        <div class="delta">+ <span id="freelance-month">0</span> freelance</div>
+      </div>
+      <div class="money-card expense">
+        <div class="label">Gastos /mes</div>
+        <div class="value">€<span id="expense-month">4.293</span></div>
+        <div class="delta">fijo + variable real</div>
+      </div>
+      <div class="money-card gap">
+        <div class="label">Brecha actual</div>
+        <div class="value">€<span id="gap-month">-1.793</span></div>
+        <div class="delta" id="gap-status">objetivo: 0 en Q4 26</div>
+      </div>
+      <div class="money-card goal">
+        <div class="label">Meta 2027</div>
+        <div class="value">€85K</div>
+        <div class="delta">netos anuales</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📊 Desglose de gastos reales</div>
+    <div class="card">
+      <div class="number-row"><span class="number-label">Alquiler VIVALCO</span><span class="number-value negative">€1.157</span></div>
+      <div class="number-row"><span class="number-label">Préstamo €20K (cuota)</span><span class="number-value negative">€556</span></div>
+      <div class="number-row"><span class="number-label">Luz · Gas · Agua · Internet</span><span class="number-value negative">€280</span></div>
+      <div class="number-row"><span class="number-label">Aleyda</span><span class="number-value negative">€200</span></div>
+      <div class="number-row"><span class="number-label">Suscripciones</span><span class="number-value negative">€150</span></div>
+      <div class="number-row"><span class="number-label">Comida + farmacia</span><span class="number-value negative">€900</span></div>
+      <div class="number-row"><span class="number-label">Transporte</span><span class="number-value negative">€50</span></div>
+      <div class="number-row"><span class="number-label">Variable (ocio, compras)</span><span class="number-value negative">€1.000</span></div>
+      <div class="number-row total"><span class="number-label">TOTAL mensual</span><span class="number-value negative">€4.293</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🎯 Cómo llegar a €85K netos 2027</div>
+    <div class="card">
+      <div class="number-row"><span class="number-label">Allianz (neto anual)</span><span class="number-value positive">€30.000</span></div>
+      <div class="number-row"><span class="number-label">Consultoría freelance (neto)</span><span class="number-value positive">€40.000</span></div>
+      <div class="number-row"><span class="number-label">PawBooking lanzado Q2 2027</span><span class="number-value positive">€7.500</span></div>
+      <div class="number-row"><span class="number-label">Alquiler Venezuela (10 meses)</span><span class="number-value positive">€8.000</span></div>
+      <div class="number-row"><span class="number-label">Lucina (aportación)</span><span class="number-value positive">€2.400</span></div>
+      <div class="number-row total"><span class="number-label">TOTAL NETO objetivo</span><span class="number-value positive">€87.900</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📌 Picos puntuales que recordar</div>
+    <div class="emergency-card">
+      <div class="emergency-title">⚠️ Hacienda Junio</div>
+      <div class="emergency-text">Renta 2025 — €800 a pagar. Ya está reservado en tu cabeza, no en tu cuenta. Asegúrate de tenerlo el 28 de junio.</div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-title">🏥 Operación 23 Octubre</div>
+      <div class="emergency-text">€13.500 — solución validada: financiación clínica (Sabadell Consumer / Tu Medicina Financiada) en 12 cuotas sin intereses. Comisión apertura 2-5%. Cuota: ~€1.180/mes durante 12 meses. ESTO requiere tener consultoría facturando mínimo €1.500/mes netos antes de octubre.</div>
+    </div>
+    <div class="emergency-card">
+      <div class="emergency-title">📅 Hacienda Noviembre</div>
+      <div class="emergency-text">€600 — segundo plazo Renta 2025. Reserva en agosto-septiembre, no esperes a noviembre.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🛡️ Cuándo activar planes B</div>
+    <div class="scenario">
+      <div class="scenario-trigger">Si en septiembre no llegas a €1.500 netos consultoría/mes</div>
+      <div class="scenario-action">Aplaza operación 2-3 meses (a enero 2026) y prioriza cerrar 2 clientes más en otoño. Mejor posponer 60 días que ahogarte. La clínica acepta cambios con normalmente 30 días de aviso.</div>
+    </div>
+    <div class="scenario">
+      <div class="scenario-trigger">Si Allianz cambia o te despide</div>
+      <div class="scenario-action">Plan C: paro contributivo + escalas consultoría a 25h/sem. Tu tarifa sube a €90-100/h con dedicación full. Eso pueden ser €5.000-7.000 netos/mes. Allianz se convierte en backup, no en motor.</div>
+    </div>
+    <div class="scenario">
+      <div class="scenario-trigger">Si en Q1 2027 no llegas a 3 clientes activos</div>
+      <div class="scenario-action">Cambias canal: pasas de outreach LinkedIn a alianzas con gestorías y asesorías que tienen pymes como clientes. Tarifa de referenciación: 10-15% del proyecto al partner.</div>
+    </div>
+    <div class="scenario">
+      <div class="scenario-trigger">Si casa Venezuela no se alquila en Q3 2026</div>
+      <div class="scenario-action">No es bloqueante. Es un bonus, no la base del plan. Si no llega, ajustas a €78K netos 2027 (sigue siendo brutal). Si llega en Q4 o Q1 2027, es un acelerador.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: METAS -->
+<div class="page" id="page-metas">
+  <div class="section">
+    <div class="section-title">🏆 Tus metas reales</div>
+
+    <div class="goal-card priority">
+      <div class="goal-header">
+        <div class="goal-icon">💰</div>
+        <div class="goal-body">
+          <div class="goal-title">€85K netos en 2027</div>
+          <div class="goal-deadline">Deadline: 31 Dic 2027 · Mes objetivo actual: €1.500 netos extra</div>
+        </div>
+      </div>
+      <div class="goal-progress">
+        <div class="goal-progress-bar">
+          <div class="goal-progress-fill" id="goal-85k-fill" style="width:0%"></div>
+        </div>
+        <div class="goal-progress-text">
+          <span class="goal-current">€<span id="goal-85k-current">0</span> facturado</span>
+          <span>de €85.000</span>
+        </div>
+      </div>
+      <button class="goal-update-btn" onclick="updateGoal('85k')">+ Añadir factura cobrada</button>
+    </div>
+
+    <div class="goal-card">
+      <div class="goal-header">
+        <div class="goal-icon">🏥</div>
+        <div class="goal-body">
+          <div class="goal-title">Operación · 23 Octubre</div>
+          <div class="goal-deadline">€13.500 · ~150 días para financiación lista</div>
+        </div>
+      </div>
+      <div class="goal-progress">
+        <div class="goal-progress-bar">
+          <div class="goal-progress-fill" id="goal-op-fill" style="width:0%"></div>
+        </div>
+        <div class="goal-progress-text">
+          <span class="goal-current">€<span id="goal-op-current">0</span> reservado</span>
+          <span>de €13.500</span>
+        </div>
+      </div>
+      <button class="goal-update-btn" onclick="updateGoal('op')">+ Reservar para operación</button>
+    </div>
+
+    <div class="goal-card">
+      <div class="goal-header">
+        <div class="goal-icon">💳</div>
+        <div class="goal-body">
+          <div class="goal-title">Liquidar deuda €20K</div>
+          <div class="goal-deadline">Cuota actual: €556/mes · Acelerar con bonus de freelance</div>
+        </div>
+      </div>
+      <div class="goal-progress">
+        <div class="goal-progress-bar">
+          <div class="goal-progress-fill" id="goal-debt-fill" style="width:0%"></div>
+        </div>
+        <div class="goal-progress-text">
+          <span class="goal-current">€<span id="goal-debt-current">0</span> amortizado extra</span>
+          <span>de €20.000</span>
+        </div>
+      </div>
+      <button class="goal-update-btn" onclick="updateGoal('debt')">+ Pagar extra a deuda</button>
+    </div>
+
+    <div class="goal-card">
+      <div class="goal-header">
+        <div class="goal-icon">💝</div>
+        <div class="goal-body">
+          <div class="goal-title">Subir sueldo Aleyda a digno</div>
+          <div class="goal-deadline">Objetivo: €500-700/mes para Q4 2026</div>
+        </div>
+      </div>
+      <div class="goal-progress">
+        <div class="goal-progress-bar">
+          <div class="goal-progress-fill" id="goal-aleyda-fill" style="width:33%"></div>
+        </div>
+        <div class="goal-progress-text">
+          <span class="goal-current">€<span id="goal-aleyda-current">200</span>/mes ahora</span>
+          <span>de €600</span>
+        </div>
+      </div>
+      <button class="goal-update-btn" onclick="updateGoal('aleyda')">+ Actualizar sueldo Aleyda</button>
+    </div>
+
+    <div class="goal-card">
+      <div class="goal-header">
+        <div class="goal-icon">🏠</div>
+        <div class="goal-body">
+          <div class="goal-title">Alquilar casa Venezuela</div>
+          <div class="goal-deadline">Objetivo: €900-1.000 netos/mes · Sin fecha fija</div>
+        </div>
+      </div>
+      <div class="goal-progress">
+        <div class="goal-progress-bar">
+          <div class="goal-progress-fill" id="goal-venezuela-fill" style="width:0%"></div>
+        </div>
+        <div class="goal-progress-text">
+          <span class="goal-current">€<span id="goal-venezuela-current">0</span> generado</span>
+          <span>de €10.000/año</span>
+        </div>
+      </div>
+      <button class="goal-update-btn" onclick="updateGoal('venezuela')">+ Registrar ingreso alquiler</button>
+    </div>
+
+    <div class="goal-card">
+      <div class="goal-header">
+        <div class="goal-icon">🏘️</div>
+        <div class="goal-body">
+          <div class="goal-title">5 propiedades en 4 años</div>
+          <div class="goal-deadline">Meta horizonte: 2030 · Empieza por liquidar deuda</div>
+        </div>
+      </div>
+      <div class="goal-progress">
+        <div class="goal-progress-bar">
+          <div class="goal-progress-fill" style="width:20%"></div>
+        </div>
+        <div class="goal-progress-text">
+          <span class="goal-current">1 / 5 (Venezuela)</span>
+          <span>foundation phase</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">✨ La vida que estás construyendo</div>
+    <div class="card glow-blue">
+      <div style="font-size:14px;line-height:1.7;color:var(--text-soft)">
+        Una vida donde:<br>
+        🌿 Tu mamá vive con calma, no con angustia económica<br>
+        💝 Aleyda manda dinero digno a su hija en Venezuela<br>
+        🐾 Moona y Luke tienen jardines y paseos largos<br>
+        ✈️ Trabajas remoto desde donde decidas<br>
+        🏠 Cobras rentas de propiedades tuyas<br>
+        🧘 No vives al día — vives al año, al lustro, al sueño
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: KIT -->
+<div class="page" id="page-kit">
+  <div class="section">
+    <div class="section-title">🛠️ Tu kit operativo</div>
+
+    <div class="kit-section">
+      <div class="kit-block">
+        <div class="kit-title">📨 Prompt: Mensaje LinkedIn para primera conexión</div>
+        <div class="kit-desc">Para contactar a fundadores o jefes de operaciones de pymes (50-200 empleados). Personalízalo poco — la clave es que sea humano y específico.</div>
+        <div class="prompt-box" id="prompt-1">Hola [Nombre],
+
+Vi que [empresa] está creciendo en [sector/región]. Te escribo porque trabajo en consultoría AI & Automation en una multinacional de seguros, y en mis ratos libres ayudo a pymes a implementar agentes IA que ahorran 15-25 horas/semana en operaciones (gestión emails, atención cliente, reporting, onboarding).
+
+No te vendo nada — solo me gustaría enseñarte un ejemplo de algo que monté para [tipo de empresa similar] que les ahorró ~€2.000/mes en horas operativas. 15 minutos de Zoom, sin compromiso.
+
+¿Te encaja un día de la próxima semana?
+
+Ivonne</div>
+        <button class="copy-btn" onclick="copyPrompt(this, 'prompt-1')">📋 Copiar prompt</button>
+      </div>
+
+      <div class="kit-block">
+        <div class="kit-title">🎯 Prompt: Diagnóstico para primera reunión</div>
+        <div class="kit-desc">Para preparar la llamada de descubrimiento con el cliente potencial. Te ayuda a no improvisar y a sonar senior.</div>
+        <div class="prompt-box" id="prompt-2">Actúa como consultor senior de IA con 10 años de experiencia. Voy a tener una llamada de 30 min con [tipo de cliente, ej: gerente de pyme logística de 40 personas].
+
+Mi objetivo: detectar 2-3 áreas donde un agente IA pueda ahorrarles 10+ horas/semana en operaciones, y cerrar una propuesta de proyecto de €2.500-5.000.
+
+Dame:
+1. 8 preguntas clave que debo hacer (ordenadas de menor a mayor profundidad)
+2. 3 señales rojas que indican que NO debo seguir con este cliente
+3. 5 frases para usar cuando me pregunte por mi tarifa, antes de tener claro el alcance
+4. Un cierre de reunión que me lleve naturalmente a enviar propuesta
+
+Tono: confiada pero no agresiva. Soy nueva como freelance pero senior técnicamente.</div>
+        <button class="copy-btn" onclick="copyPrompt(this, 'prompt-2')">📋 Copiar prompt</button>
+      </div>
+
+      <div class="kit-block">
+        <div class="kit-title">💼 Prompt: Propuesta de €3.500 con valor claro</div>
+        <div class="kit-desc">Para mandar después de la primera llamada. Estructura validada que cierra mejor que las propuestas largas.</div>
+        <div class="prompt-box" id="prompt-3">Genera una propuesta de proyecto de 1 página para [cliente] con estos datos:
+
+Cliente: [nombre + sector]
+Problema detectado: [resumen 2 frases]
+Solución: agente IA que [acción concreta] + integración con [su herramienta actual]
+
+La propuesta debe incluir:
+1. Una frase de problema (no más)
+2. La solución en bullets cortos
+3. Entregables específicos
+4. Timeline (4-6 semanas)
+5. Inversión: €3.500 (50% al inicio, 50% al cierre)
+6. ROI estimado en horas/mes ahorradas y €/mes ahorrados
+7. Garantía: si en 30 días post-entrega no funciona como acordamos, devuelvo el 50% final
+
+Formato: máximo 1 página A4. Tono: ejecutivo, directo, sin floritura.</div>
+        <button class="copy-btn" onclick="copyPrompt(this, 'prompt-3')">📋 Copiar prompt</button>
+      </div>
+
+      <div class="kit-block">
+        <div class="kit-title">💸 Prompt: Negociar y mantener la tarifa</div>
+        <div class="kit-desc">Tu reto: no regatear. Este prompt te entrena en respuestas firmes pero amables.</div>
+        <div class="prompt-box" id="prompt-4">Eres mi coach de negociación. Soy consultora freelance AI con tarifa de €70/hora.
+
+Genera 10 respuestas para cuando un cliente me diga:
+1. "Es un poco caro, ¿puedes hacerlo por menos?"
+2. "Tengo un presupuesto de €1.500, ¿lo puedes hacer?"
+3. "Mi sobrino lo hace por €500"
+4. "¿Cuánto descuento haces si pago por adelantado?"
+5. "¿Por qué cobras más que [competencia]?"
+
+Las respuestas deben:
+- Mantener mi tarifa sin disculparme
+- Reorientar a valor, no a precio
+- Ofrecer scope reducido si presupuesto bajo (sin bajar €/hora)
+- Cerrar opciones, no abrirlas
+- Ser cortas (1-2 frases máximo)
+
+Tono: cálido, confiado, profesional. Como una consultora senior, no como una persona que necesita el trabajo.</div>
+        <button class="copy-btn" onclick="copyPrompt(this, 'prompt-4')">📋 Copiar prompt</button>
+      </div>
+
+      <div class="kit-block">
+        <div class="kit-title">📝 Prompt: Post LinkedIn de autoridad semanal</div>
+        <div class="kit-desc">1 post/semana. Construye autoridad. Atrae clientes inbound (los que vienen a ti). Es la diferencia entre perseguir y elegir.</div>
+        <div class="prompt-box" id="prompt-5">Genera un post de LinkedIn de 200-280 palabras sobre [tema concreto AI / automation / ops].
+
+Estructura:
+1. Hook de 1 línea (pregunta o afirmación que pare el scroll)
+2. Contexto de 2-3 líneas (un caso real anonimizado)
+3. La lección o framework (3-5 bullets de 1 línea)
+4. CTA suave: "¿Te ha pasado algo similar? Cuéntame abajo"
+
+Tono: senior pero accesible. Sin bullshit, sin emojis cada línea. Una emoji ocasional bien. Sin hashtags al final, mejor 2-3 integrados naturalmente.
+
+Mi nicho: AI & automation para pymes europeas.
+Mi posicionamiento: la consultora que entiende negocio Y técnica, no solo una de las dos.</div>
+        <button class="copy-btn" onclick="copyPrompt(this, 'prompt-5')">📋 Copiar prompt</button>
+      </div>
+
+      <div class="kit-block">
+        <div class="kit-title">🏥 Prompt: Llamar a la clínica para financiación</div>
+        <div class="kit-desc">Script para tu llamada con la clínica para activar financiación Sabadell Consumer / Tu Medicina Financiada antes del 23 octubre.</div>
+        <div class="prompt-box" id="prompt-6">Buenos días, mi nombre es Ivonne González y tengo cita confirmada para [tipo intervención] el 23 de octubre.
+
+Necesito información concreta sobre las opciones de financiación que tienen disponibles. En particular:
+
+1. ¿Trabajan con Sabadell Consumer Finance / Tu Medicina Financiada?
+2. ¿Cuál es el plazo máximo sin intereses (3, 6, 9, 12 meses)?
+3. ¿Cuál es la comisión de apertura exacta para 12 meses?
+4. ¿Qué documentación necesitan? (nóminas, IRPF, etc.)
+5. ¿Cuánto tarda la aprobación una vez enviada la documentación?
+6. Si necesitara aplazar la operación 30-60 días, ¿hay coste o problema?
+
+Quiero confirmar todo antes de finalizar el calendario. ¿Puedo pasarme una semana para una reunión presencial o lo gestionamos por email?</div>
+        <button class="copy-btn" onclick="copyPrompt(this, 'prompt-6')">📋 Copiar prompt</button>
+      </div>
+
+      <div class="kit-block">
+        <div class="kit-title">🇻🇪 Prompt: Email a inmobiliaria Venezuela</div>
+        <div class="kit-desc">Para acelerar el alquiler de la casa. Cada mes que tarda son €900 que no entran.</div>
+        <div class="prompt-box" id="prompt-7">Buenos días [Nombre inmobiliaria],
+
+Soy Ivonne, propietaria de la casa en [dirección, Venezuela]. Quiero acelerar el proceso de alquiler porque tengo planificado el cierre fiscal del año y necesito tener la renta activa lo antes posible.
+
+Por favor, confírmame:
+1. ¿Cuántas visitas se han hecho en el último mes?
+2. ¿Cuál es el feedback principal de los interesados? (precio, estado, ubicación, otros)
+3. Si bajo el precio de USD 1.500 a USD 1.300, ¿se aceleraría el cierre?
+4. ¿Cuánto tarda desde acuerdo a primer cobro?
+5. ¿Cuál es el método de envío del dinero a España? Confírmame comisiones de Wise/banco para no llevarme sorpresa.
+
+Necesito una respuesta esta semana para decidir si bajamos precio o cambiamos estrategia.
+
+Gracias,
+Ivonne</div>
+        <button class="copy-btn" onclick="copyPrompt(this, 'prompt-7')">📋 Copiar prompt</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">💭 Cuando dudes</div>
+
+    <div class="doubt-item">
+      <div class="doubt-question">"No sé vender. Me da miedo poner mi tarifa"</div>
+      <div class="doubt-answer">No estás vendiendo. Estás ofreciendo una solución a un problema concreto. La tarifa €60-80/h NO ES tu valor — es el precio justo de mercado por tu skill (€90-150/h verificado para freelance senior). Si bajas, no es generosidad: es robarte a ti misma y a Aleyda. Practica decir el precio en voz alta 10 veces antes de cada llamada hasta que suene natural.</div>
+    </div>
+
+    <div class="doubt-item">
+      <div class="doubt-question">"No tengo tiempo, solo 5h reales/semana"</div>
+      <div class="doubt-answer">5h bien usadas = 1 cliente activo = €1.200-1.800/mes. No necesitas 20h para ganar dinero — necesitas 5h donde no haya distracción. Bloquea 2h sábado mañana y 1h cada día de oficina (Allianz) antes de las 9am. Total: 7h reales. Más que suficiente para H2 2026.</div>
+    </div>
+
+    <div class="doubt-item">
+      <div class="doubt-question">"Mi mamá necesita atención. Aleyda también. No puedo añadir más"</div>
+      <div class="doubt-answer">Por eso EXACTAMENTE tienes que facturar fuera de Allianz. Sin más ingresos, Aleyda no puede mandar dinero a su hija. Sin más ingresos, tu mamá depende solo de tu nómina. La consultoría freelance es lo que protege a las personas que amas, no lo que les quita tiempo.</div>
+    </div>
+
+    <div class="doubt-item">
+      <div class="doubt-question">"PawBooking me ilusiona más, ¿por qué lo aparcamos?"</div>
+      <div class="doubt-answer">Porque la ilusión sin caja se agota. PawBooking requiere 6-12 meses para generar ingresos reales. Tu agujero es de €1.793/mes AHORA. Aparcar no es matar — es construir el suelo firme primero. Cuando lances PawBooking en Q2 2027 con €5K de presupuesto y caja estable, va a despegar. Lanzarlo ahora sin nada es condenarlo.</div>
+    </div>
+
+    <div class="doubt-item">
+      <div class="doubt-question">"Y si Allianz se entera y hay conflicto"</div>
+      <div class="doubt-answer">Revisa tu contrato (cláusula de exclusividad o no competencia). Mientras NO trabajes con clientes del sector seguros, normalmente no hay conflicto. La consultoría AI para pymes de otros sectores (logística, ecommerce, hostelería, salud privada, educación) NO compite con Allianz. Si tienes dudas, consulta a una abogada laboral en una primera consulta gratuita (Iberley, AbogadosOnline).</div>
+    </div>
+
+    <div class="doubt-item">
+      <div class="doubt-question">"Llevo años queriendo hacer esto y no lo hago"</div>
+      <div class="doubt-answer">Esta vez es distinto porque tienes 3 obligaciones reales (Aleyda, mamá, operación) y una fecha de octubre. No es ambición — es necesidad. Y la necesidad es el motor más fuerte que existe. No estás haciendo esto para ser rica. Lo estás haciendo para no fallarle a tu gente.</div>
+    </div>
+
+    <div class="doubt-item">
+      <div class="doubt-question">"¿Y si no llego a €1.500/mes antes de octubre?"</div>
+      <div class="doubt-answer">Plan B activado: aplazas operación 60-90 días. La clínica acepta cambios con 30 días de aviso normalmente. Eso te da margen hasta enero 2027 para cerrar 2-3 clientes más. Mejor postponer que ahogarte. Tu salud mental vale más que la fecha exacta.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📚 Recursos rápidos</div>
+    <div class="card">
+      <div style="font-size:13px;line-height:1.8;color:var(--text-soft)">
+        <strong style="color:var(--blue-neon)">Alta autónoma:</strong> sede.seg-social.gob.es · Tarifa plana 2026: €88,64/mes real (con MEI)<br><br>
+        <strong style="color:var(--blue-neon)">Facturas:</strong> Quipu (gratis 1ª factura) o Holded · Modelo 130 IRPF trimestral<br><br>
+        <strong style="color:var(--blue-neon)">Clientes:</strong> LinkedIn outreach · Malt (después de 1 cliente) · Shakers · Workana<br><br>
+        <strong style="color:var(--blue-neon)">Financiación operación:</strong> Sabadell Consumer · Tu Medicina Financiada · Cofidis Salud<br><br>
+        <strong style="color:var(--blue-neon)">Wise:</strong> mejor cambio para recibir dinero Venezuela vs banco tradicional<br><br>
+        <strong style="color:var(--blue-neon)">Apoyo legal:</strong> Iberley (consulta gratuita primera) · CCOO/UGT si dudas contrato Allianz
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="nav">
+  <div class="nav-item active" data-page="hoy">
+    <div class="nav-icon">🌅</div>
+    <div class="nav-label">HOY</div>
+  </div>
+  <div class="nav-item" data-page="quest">
+    <div class="nav-icon">🗺️</div>
+    <div class="nav-label">QUEST</div>
+  </div>
+  <div class="nav-item" data-page="money">
+    <div class="nav-icon">💰</div>
+    <div class="nav-label">€€€</div>
+  </div>
+  <div class="nav-item" data-page="metas">
+    <div class="nav-icon">🏆</div>
+    <div class="nav-label">METAS</div>
+  </div>
+  <div class="nav-item" data-page="kit">
+    <div class="nav-icon">🛠️</div>
+    <div class="nav-label">KIT</div>
+  </div>
+</div>
+
+<!-- LEVEL UP MODAL -->
+<div class="modal" id="levelup-modal">
+  <div class="modal-content">
+    <div class="modal-emoji" id="levelup-emoji">⭐</div>
+    <div class="modal-title" id="levelup-title">¡Subiste de nivel!</div>
+    <div class="modal-text" id="levelup-text">Vas por buen camino. Cada paso te acerca a tu €85K.</div>
+    <div class="modal-stats">
+      <div class="modal-stat">
+        <div class="num" id="modal-level">2</div>
+        <div class="lbl">Nivel</div>
+      </div>
+      <div class="modal-stat">
+        <div class="num">+25</div>
+        <div class="lbl">XP bonus</div>
+      </div>
+    </div>
+    <button class="modal-btn" onclick="closeLevelUp()">Seguir 🚀</button>
+  </div>
+</div>
+
+<!-- INPUT MODAL -->
+<div class="modal" id="input-modal">
+  <div class="modal-content input-modal-content">
+    <div class="modal-title" id="input-title" style="font-size:18px;margin-bottom:14px">Actualizar</div>
+    <input type="number" id="input-value" placeholder="0" inputmode="decimal">
+    <div class="modal-btn-row">
+      <button class="modal-btn secondary" onclick="closeInput()">Cancelar</button>
+      <button class="modal-btn" onclick="saveInput()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ STATE ============
+const STORAGE_KEY = 'ivonne_85k_v1';
+let state = {
+  xp: 0,
+  level: 1,
+  streak: 0,
+  lastActiveDate: null,
+  tasksCompleted: {},
+  goals: {
+    '85k': 0,
+    'op': 0,
+    'debt': 0,
+    'aleyda': 200,
+    'venezuela': 0
+  },
+  freelanceMonth: 0,
+  currentInput: null
+};
+
+function load() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      state = Object.assign(state, JSON.parse(saved));
+    }
+  } catch(e) { console.warn(e); }
+}
+
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch(e) { console.warn(e); }
+}
+
+// ============ LEVELS ============
+const LEVELS = [
+  { lvl: 1, name: 'Despierta', xp: 0, emoji: '🌅' },
+  { lvl: 2, name: 'Encendida', xp: 100, emoji: '⚡' },
+  { lvl: 3, name: 'En marcha', xp: 250, emoji: '🚀' },
+  { lvl: 4, name: 'Primera factura', xp: 450, emoji: '💸' },
+  { lvl: 5, name: 'Constante', xp: 700, emoji: '🔥' },
+  { lvl: 6, name: 'Autoridad', xp: 1000, emoji: '👑' },
+  { lvl: 7, name: 'Imparable', xp: 1400, emoji: '🌟' },
+  { lvl: 8, name: 'Libre', xp: 2000, emoji: '🦅' },
+  { lvl: 9, name: 'Soberana', xp: 2800, emoji: '💎' },
+  { lvl: 10, name: 'Tu vida construida', xp: 4000, emoji: '🏡' }
+];
+
+function getCurrentLevel() {
+  let current = LEVELS[0];
+  for (const l of LEVELS) {
+    if (state.xp >= l.xp) current = l;
+    else break;
+  }
+  return current;
+}
+
+function getNextLevel() {
+  const current = getCurrentLevel();
+  return LEVELS.find(l => l.lvl === current.lvl + 1) || current;
+}
+
+function addXP(amount) {
+  const prevLevel = getCurrentLevel().lvl;
+  state.xp += amount;
+  const newLevel = getCurrentLevel().lvl;
+  if (newLevel > prevLevel) {
+    showLevelUp(newLevel);
+  }
+  save();
+  updateHeader();
+}
+
+function showLevelUp(newLvl) {
+  const lvl = LEVELS.find(l => l.lvl === newLvl);
+  document.getElementById('levelup-emoji').textContent = lvl.emoji;
+  document.getElementById('levelup-title').textContent = `Nivel ${newLvl}: ${lvl.name}`;
+  document.getElementById('modal-level').textContent = newLvl;
+  document.getElementById('levelup-modal').classList.add('show');
+  confetti();
+}
+
+function closeLevelUp() {
+  document.getElementById('levelup-modal').classList.remove('show');
+}
+
+function updateHeader() {
+  const current = getCurrentLevel();
+  const next = getNextLevel();
+  const progress = next.lvl !== current.lvl ?
+    ((state.xp - current.xp) / (next.xp - current.xp)) * 100 : 100;
+
+  document.getElementById('xp-fill').style.width = `${Math.min(100, progress)}%`;
+  document.getElementById('level-num').textContent = current.lvl;
+  document.getElementById('level-name').textContent = current.name;
+  document.getElementById('xp-current').textContent = state.xp;
+  document.getElementById('xp-next').textContent = next.xp;
+  document.getElementById('streak-num').textContent = state.streak;
+}
+
+// ============ STREAK ============
+function checkStreak() {
+  const today = new Date().toDateString();
+  const yesterday = new Date(Date.now() - 86400000).toDateString();
+
+  if (state.lastActiveDate === today) {
+    // already counted today
+  } else if (state.lastActiveDate === yesterday) {
+    state.streak += 1;
+    state.lastActiveDate = today;
+  } else if (state.lastActiveDate) {
+    state.streak = 1;
+    state.lastActiveDate = today;
+  } else {
+    state.streak = 1;
+    state.lastActiveDate = today;
+  }
+  save();
+}
+
+// ============ GREETING ============
+function setGreeting() {
+  const hour = new Date().getHours();
+  let greeting;
+  if (hour < 6) greeting = "Aún es de madrugada...";
+  else if (hour < 12) greeting = "Buenos días, fuerza ☀️";
+  else if (hour < 19) greeting = "Buenas tardes 🌤️";
+  else greeting = "Buenas noches ✨";
+  document.getElementById('greeting-hi').textContent = greeting;
+}
+
+// ============ TASKS (HOY) ============
+const TODAY_TASKS_TEMPLATE = [
+  { id: 't1', title: '☀️ Revisar metas de hoy (este momento cuenta)', xp: 5, time: '2 min', tag: 'time' },
+  { id: 't2', title: '📨 Enviar 3 mensajes LinkedIn de outreach', xp: 30, time: '20 min', tag: 'prio' },
+  { id: 't3', title: '📚 Estudiar/practicar 30 min (skill/cliente)', xp: 20, time: '30 min', tag: 'xp' },
+  { id: 't4', title: '💼 Avanzar propuesta o entregable de cliente', xp: 25, time: '45 min', tag: 'cash' },
+  { id: 't5', title: '🐾 Tiempo con Moona y Luke (sin móvil)', xp: 10, time: '20 min', tag: 'time' },
+  { id: 't6', title: '💝 Llamada / momento con mamá', xp: 10, time: '15 min', tag: 'time' },
+  { id: 't7', title: '🌙 Cerrar el día: revisar mañana + 5 respiraciones', xp: 5, time: '3 min', tag: 'time' }
+];
+
+function todayKey() {
+  return new Date().toDateString();
+}
+
+function renderTasks() {
+  const container = document.getElementById('today-tasks');
+  const completedToday = state.tasksCompleted[todayKey()] || {};
+
+  container.innerHTML = TODAY_TASKS_TEMPLATE.map(t => {
+    const done = completedToday[t.id];
+    const tagClass = `tag-${t.tag || 'time'}`;
+    return `
+      <div class="task ${done ? 'done' : ''}" onclick="toggleTask('${t.id}', ${t.xp})">
+        <div class="checkbox ${done ? 'checked' : ''}"></div>
+        <div class="task-body">
+          <div class="task-title">${t.title}</div>
+          <div class="task-meta">
+            <span class="tag tag-xp">+${t.xp} XP</span>
+            <span class="tag ${tagClass}">${t.time}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Daily focus
+  document.getElementById('daily-focus').innerHTML = getDailyFocus();
+}
+
+function toggleTask(id, xp) {
+  const key = todayKey();
+  if (!state.tasksCompleted[key]) state.tasksCompleted[key] = {};
+
+  if (state.tasksCompleted[key][id]) {
+    state.tasksCompleted[key][id] = false;
+    state.xp = Math.max(0, state.xp - xp);
+  } else {
+    state.tasksCompleted[key][id] = true;
+    addXP(xp);
+    miniConfetti();
+  }
+  save();
+  renderTasks();
+  renderWeek();
+  updateHeader();
+}
+
+function getDailyFocus() {
+  const dayOfWeek = new Date().getDay();
+  const focuses = {
+    1: { // Monday
+      title: '💼 Lunes desde casa: hora premium',
+      text: 'Hoy tienes flexibilidad sin oficina. Bloquea 1h SIN INTERRUPCIONES (antes de empezar Allianz) para outreach o propuesta. Esto es lo único que te saca del bucle.'
+    },
+    2: { // Tuesday
+      title: '☕ Martes en oficina: descanso es trabajo',
+      text: 'Día largo en Allianz (9-19h). Hoy SOLO 15 min de freelance al final del día (responder mensajes). Mañana retomas con energía. Descansar también construye tu €85K.'
+    },
+    3: { // Wednesday
+      title: '🔥 Miércoles: chequeo de cliente',
+      text: 'Si tienes propuesta enviada: follow-up educado. Si tienes cliente activo: micro-entregable (5-10 min). Si nada: 3 mensajes LinkedIn antes de las 8:30am.'
+    },
+    4: { // Thursday
+      title: '🎯 Jueves: cierra ofertas pendientes',
+      text: 'Día clave para cerrar propuestas antes del finde. Si tienes 1 prospecto en frío: pasa a tibio con un mensaje específico de valor. No más de 20 min hoy.'
+    },
+    5: { // Friday
+      title: '✨ Viernes desde casa: deep work',
+      text: 'Sin oficina. Aprovecha la mañana antes de Allianz para 1-2h de avance real: contenido LinkedIn semanal, propuesta nueva, o estudio técnico para un cliente.'
+    },
+    6: { // Saturday
+      title: '🚀 Sábado: tu día más productivo',
+      text: '2-3h focused en lo más importante de la semana. Si tienes cliente activo: avance grande. Si no: outreach masivo (10 mensajes). Esto es lo que mueve la aguja.'
+    },
+    0: { // Sunday
+      title: '🌿 Domingo: planificar + descansar',
+      text: '1h máximo de trabajo: planifica la semana, revisa pipeline, prepara mensajes. Resto del día: Moona, Luke, mamá, tú. Tu cuerpo necesita recargar.'
+    }
+  };
+  const focus = focuses[dayOfWeek];
+  return `
+    <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;color:var(--yellow-neon);margin-bottom:8px">${focus.title}</div>
+    <div style="font-size:13px;color:var(--text-soft);line-height:1.55">${focus.text}</div>
+  `;
+}
+
+// ============ WEEK CALENDAR ============
+function renderWeek() {
+  const container = document.getElementById('week-calendar');
+  const today = new Date();
+  const days = ['DOM','LUN','MAR','MIE','JUE','VIE','SAB'];
+
+  // Get Monday of current week
+  const monday = new Date(today);
+  const dayIdx = (today.getDay() + 6) % 7; // 0 = Monday
+  monday.setDate(today.getDate() - dayIdx);
+
+  let html = '';
+  for (let i = 0; i < 7; i++) {
+    const date = new Date(monday);
+    date.setDate(monday.getDate() + i);
+    const isToday = date.toDateString() === today.toDateString();
+    const completed = state.tasksCompleted[date.toDateString()];
+    const completedCount = completed ? Object.values(completed).filter(Boolean).length : 0;
+    html += `
+      <div class="day ${isToday ? 'today' : ''} ${completedCount >= 3 ? 'completed' : ''}">
+        <div>${days[date.getDay()]}</div>
+        <div class="dnum">${date.getDate()}</div>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+// ============ QUEST (QUARTERS) ============
+const QUARTERS = {
+  'q3-2026': {
+    quarter: 'Q3 2026',
+    title: 'Fundación: Alta autónoma + primer cliente',
+    status: 'current',
+    objective: 'Salir del agujero mensual. Validar mercado. Cerrar 1-2 clientes pequeños (€1.000-1.500/mes netos extra) para tener caja antes de octubre.',
+    badge: '€1.500/mes neto',
+    kpis: [
+      { label: 'Clientes activos', target: '1-2' },
+      { label: 'Facturado bruto', target: '€3.000-5.000' },
+      { label: 'Posts LinkedIn', target: '8-12' },
+      { label: 'Mensajes outreach', target: '120+' },
+      { label: 'Llamadas comerciales', target: '10-15' }
+    ],
+    tasks: [
+      { title: 'Alta autónoma RETA (tarifa plana €88,64/mes)', xp: 50 },
+      { title: 'Decidir epígrafe IAE + alta en Hacienda', xp: 30 },
+      { title: 'Crear plantilla de factura (Quipu o Holded)', xp: 20 },
+      { title: 'Revisar contrato Allianz por cláusula exclusividad', xp: 30 },
+      { title: 'Optimizar perfil LinkedIn (headline + sobre mí)', xp: 40 },
+      { title: 'Identificar 50 prospects en LinkedIn (PYMEs no-seguros)', xp: 30 },
+      { title: 'Definir oferta clara: "Agente IA para [problema] de pymes"', xp: 30 },
+      { title: 'Lanzar 1er post de autoridad en LinkedIn', xp: 20 },
+      { title: 'Primer mensaje outreach (lote de 10)', xp: 25 },
+      { title: 'Llamada con clínica para activar financiación', xp: 30 },
+      { title: 'Email a inmobiliaria Venezuela', xp: 20 },
+      { title: 'Pagar €800 Renta 2025 (28 junio)', xp: 50 }
+    ]
+  },
+  'q4-2026': {
+    quarter: 'Q4 2026',
+    title: 'Estabilización: Operación + 2-3 clientes',
+    status: 'locked',
+    objective: 'Tener €2.000-2.500 netos/mes extra. Pagar operación financiada. Cerrar gap mensual completo. Construir reputación con primeros casos.',
+    badge: '€2.500/mes neto',
+    kpis: [
+      { label: 'Clientes activos', target: '2-3' },
+      { label: 'Facturado bruto Q4', target: '€8.000-12.000' },
+      { label: 'Operación pagada (cuota mensual)', target: '€1.180' },
+      { label: 'Posts LinkedIn', target: '12+' },
+      { label: 'Brecha mensual', target: '€0 o positivo' }
+    ],
+    tasks: [
+      { title: 'Cerrar 2do cliente recurrente', xp: 80 },
+      { title: 'Documentar 1er caso de éxito (con permiso)', xp: 50 },
+      { title: 'Subir tarifa para nuevos clientes a €75-80/h', xp: 60 },
+      { title: 'Operación 23 octubre — recuperación 1-2 semanas', xp: 100 },
+      { title: 'Pagar €600 Hacienda noviembre', xp: 50 },
+      { title: 'Subir sueldo Aleyda a €400/mes', xp: 70 },
+      { title: 'Revisión cierre año: ¿voy en ruta a €85K 2027?', xp: 30 },
+      { title: '1er testimonio de cliente en vídeo o texto', xp: 50 }
+    ]
+  },
+  'q1-2027': {
+    quarter: 'Q1 2027',
+    title: 'Consolidación: Tarifa subida + cartera estable',
+    status: 'locked',
+    objective: 'Tener 3 clientes activos a tarifa €80-90/h. Empezar a generar excedente real para reservas y amortización deuda extra.',
+    badge: '€3.000/mes neto',
+    kpis: [
+      { label: 'Clientes activos', target: '3' },
+      { label: 'Tarifa hora media', target: '€80-90/h' },
+      { label: 'Facturado bruto Q1', target: '€12.000-15.000' },
+      { label: 'Amortización extra deuda', target: '€500-1.000' },
+      { label: 'Casos de éxito documentados', target: '2-3' }
+    ],
+    tasks: [
+      { title: 'Subir Aleyda a €500/mes', xp: 60 },
+      { title: 'Amortizar €500-1.000 extra a deuda €20K', xp: 80 },
+      { title: 'Reservar €2.000 para imprevistos', xp: 70 },
+      { title: 'Activar Malt + Shakers (con casos ya hechos)', xp: 40 },
+      { title: 'Plantillas de propuesta y contrato consolidadas', xp: 40 },
+      { title: 'Empezar a recibir leads inbound (1-2/mes)', xp: 60 }
+    ]
+  },
+  'q2-2027': {
+    quarter: 'Q2 2027',
+    title: 'Activación PawBooking + alquiler Venezuela',
+    status: 'locked',
+    objective: 'Con caja estable y deuda controlada, lanzar PawBooking MVP. Activar alquiler Venezuela. Sumar dos fuentes nuevas de ingreso.',
+    badge: '€3.500/mes + extras',
+    kpis: [
+      { label: 'Consultoría facturado', target: '€12.000-15.000' },
+      { label: 'PawBooking MVP live', target: 'Mayo 2027' },
+      { label: 'Alquiler Venezuela activo', target: 'Sí' },
+      { label: 'Ingresos pasivos /mes', target: '€800-1.500' }
+    ],
+    tasks: [
+      { title: 'Construir MVP PawBooking con presupuesto €500-1.000', xp: 150 },
+      { title: 'Activar afiliación Booking + Expedia', xp: 80 },
+      { title: 'Lanzar PawBooking en redes (perfil ya con autoridad)', xp: 60 },
+      { title: 'Confirmar primer mes alquiler Venezuela', xp: 100 },
+      { title: 'Reorganizar gastos: subir calidad de vida moderada', xp: 40 }
+    ]
+  },
+  'q3-2027': {
+    quarter: 'Q3 2027',
+    title: 'Punto de inflexión: ¿reducir Allianz?',
+    status: 'locked',
+    objective: 'Si la consultoría está estable a €4-5K/mes neto, evaluar bajada de jornada en Allianz o salida parcial. Más tiempo = más facturación.',
+    badge: '€5.000/mes neto',
+    kpis: [
+      { label: 'Facturación consultoría', target: '€5.000-6.500/mes' },
+      { label: 'Decisión Allianz', target: 'Mantener / reducir / salir' },
+      { label: 'Tarifa hora actual', target: '€95-110/h' },
+      { label: 'PawBooking ingresos', target: '€500-1.500/mes' }
+    ],
+    tasks: [
+      { title: 'Análisis cierre H1 2027 — proyección €85K', xp: 60 },
+      { title: 'Conversación honesta con tu manager Allianz si decides reducir', xp: 100 },
+      { title: 'Calcular impacto Seguridad Social al cambiar de tramo', xp: 40 },
+      { title: 'Revisión deuda: ¿cuánto queda? ¿se puede liquidar antes de 2028?', xp: 50 }
+    ]
+  },
+  'q4-2027': {
+    quarter: 'Q4 2027',
+    title: 'Cierre año: €85K netos alcanzados',
+    status: 'locked',
+    objective: 'Cerrar 2027 con €85-92K netos. Deuda en mínimos. Aleyda con sueldo digno. Primera propiedad investigación para 2028.',
+    badge: 'META 🏆',
+    kpis: [
+      { label: 'Total neto año', target: '€85.000-92.000' },
+      { label: 'Deuda restante', target: '<€10.000' },
+      { label: 'Aleyda sueldo', target: '€600-700/mes' },
+      { label: 'Casa Venezuela alquilada', target: '12 meses' },
+      { label: 'PawBooking MRR', target: '€1.000-2.000' }
+    ],
+    tasks: [
+      { title: 'Cierre fiscal 2027 con gestoría', xp: 80 },
+      { title: 'Plan 2028: ¿segunda propiedad? ¿qué inversión?', xp: 100 },
+      { title: 'Celebrar: cena con mamá y agradecer a Aleyda', xp: 50 },
+      { title: 'Revisión personal: ¿qué cambió en tu vida en 18 meses?', xp: 50 }
+    ]
+  }
+};
+
+function renderQuarter(qKey) {
+  const q = QUARTERS[qKey];
+  const container = document.getElementById('quarters-content');
+
+  const tasksDone = (state.tasksCompleted[`q_${qKey}`] || {});
+  const completedCount = Object.values(tasksDone).filter(Boolean).length;
+  const progress = q.tasks.length > 0 ? (completedCount / q.tasks.length) * 100 : 0;
+
+  container.innerHTML = `
+    <div class="quarter ${q.status}">
+      <div class="quarter-header">
+        <div>
+          <div class="quarter-q">${q.quarter}</div>
+          <div class="quarter-title">${q.title}</div>
+        </div>
+        <div class="quarter-badge">${q.badge}</div>
+      </div>
+      <div class="quarter-objective">${q.objective}</div>
+      <div class="mini-progress" style="padding:0 8px;margin-bottom:14px">
+        <div class="mini-progress-bar"><div class="mini-progress-fill" style="width:${progress}%"></div></div>
+        <span class="mini-progress-text">${completedCount}/${q.tasks.length}</span>
+      </div>
+
+      <div style="padding:0 8px;margin-bottom:12px">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;color:var(--yellow-neon);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px">📊 KPIs trimestrales</div>
+        <div class="kpi-list">
+          ${q.kpis.map(k => `<div class="kpi-item"><span class="kpi-label">${k.label}</span><span class="kpi-target">${k.target}</span></div>`).join('')}
+        </div>
+      </div>
+
+      <div style="padding:0 8px">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:600;color:var(--blue-neon);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px">✅ Tareas del trimestre</div>
+        ${q.tasks.map((t, i) => {
+          const tId = `${qKey}_t${i}`;
+          const done = tasksDone[tId];
+          return `
+            <div class="task ${done ? 'done' : ''}" onclick="toggleQuarterTask('${qKey}', '${tId}', ${t.xp})">
+              <div class="checkbox ${done ? 'checked' : ''}"></div>
+              <div class="task-body">
+                <div class="task-title">${t.title}</div>
+                <div class="task-meta">
+                  <span class="tag tag-xp">+${t.xp} XP</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function toggleQuarterTask(qKey, tId, xp) {
+  const key = `q_${qKey}`;
+  if (!state.tasksCompleted[key]) state.tasksCompleted[key] = {};
+
+  if (state.tasksCompleted[key][tId]) {
+    state.tasksCompleted[key][tId] = false;
+    state.xp = Math.max(0, state.xp - xp);
+  } else {
+    state.tasksCompleted[key][tId] = true;
+    addXP(xp);
+    miniConfetti();
+  }
+  save();
+  renderQuarter(qKey);
+  updateHeader();
+}
+
+// Quarter tabs
+document.querySelectorAll('.phase-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.phase-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderQuarter(tab.dataset.q);
+  });
+});
+
+// ============ GOALS ============
+function renderGoals() {
+  // 85K
+  const pct85k = Math.min(100, (state.goals['85k'] / 85000) * 100);
+  document.getElementById('goal-85k-fill').style.width = pct85k + '%';
+  document.getElementById('goal-85k-current').textContent = state.goals['85k'].toLocaleString('es-ES');
+
+  // Operación
+  const pctOp = Math.min(100, (state.goals['op'] / 13500) * 100);
+  document.getElementById('goal-op-fill').style.width = pctOp + '%';
+  document.getElementById('goal-op-current').textContent = state.goals['op'].toLocaleString('es-ES');
+
+  // Debt
+  const pctDebt = Math.min(100, (state.goals['debt'] / 20000) * 100);
+  document.getElementById('goal-debt-fill').style.width = pctDebt + '%';
+  document.getElementById('goal-debt-current').textContent = state.goals['debt'].toLocaleString('es-ES');
+
+  // Aleyda
+  const pctAleyda = Math.min(100, (state.goals['aleyda'] / 600) * 100);
+  document.getElementById('goal-aleyda-fill').style.width = pctAleyda + '%';
+  document.getElementById('goal-aleyda-current').textContent = state.goals['aleyda'];
+
+  // Venezuela
+  const pctVen = Math.min(100, (state.goals['venezuela'] / 10000) * 100);
+  document.getElementById('goal-venezuela-fill').style.width = pctVen + '%';
+  document.getElementById('goal-venezuela-current').textContent = state.goals['venezuela'].toLocaleString('es-ES');
+
+  // Money page update
+  document.getElementById('freelance-month').textContent = state.freelanceMonth;
+  const newIncome = 2500 + state.freelanceMonth;
+  const newGap = newIncome - 4293;
+  document.getElementById('gap-month').textContent = newGap.toLocaleString('es-ES');
+  if (newGap >= 0) {
+    document.getElementById('gap-status').textContent = '✓ brecha cerrada';
+  }
+}
+
+function updateGoal(type) {
+  state.currentInput = type;
+  const titles = {
+    '85k': 'Añadir factura cobrada',
+    'op': 'Reservar para operación',
+    'debt': 'Pagar extra a deuda',
+    'aleyda': 'Nuevo sueldo Aleyda (€/mes)',
+    'venezuela': 'Ingreso alquiler (€)'
+  };
+  document.getElementById('input-title').textContent = titles[type];
+  document.getElementById('input-value').value = '';
+  document.getElementById('input-modal').classList.add('show');
+  setTimeout(() => document.getElementById('input-value').focus(), 100);
+}
+
+function closeInput() {
+  document.getElementById('input-modal').classList.remove('show');
+}
+
+function saveInput() {
+  const val = parseFloat(document.getElementById('input-value').value);
+  if (!val || val <= 0) {
+    closeInput();
+    return;
+  }
+  const type = state.currentInput;
+  if (type === 'aleyda') {
+    state.goals['aleyda'] = val;
+  } else {
+    state.goals[type] += val;
+  }
+
+  // If freelance income (85k), also bump monthly tracker by simple heuristic
+  if (type === '85k') {
+    state.freelanceMonth = Math.min(state.freelanceMonth + val, 5000);
+    addXP(Math.floor(val / 10));
+    confetti();
+  } else if (type === 'op') {
+    addXP(20);
+  } else if (type === 'debt') {
+    addXP(30);
+  } else if (type === 'aleyda') {
+    addXP(40);
+  } else if (type === 'venezuela') {
+    addXP(50);
+  }
+
+  save();
+  renderGoals();
+  closeInput();
+}
+
+// ============ NAVIGATION ============
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    item.classList.add('active');
+    document.getElementById('page-' + item.dataset.page).classList.add('active');
+    window.scrollTo(0, 0);
+  });
+});
+
+// ============ COPY PROMPT ============
+function copyPrompt(btn, id) {
+  const text = document.getElementById(id).textContent;
+
+  // Try modern API first
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓ Copiado al portapapeles';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '📋 Copiar prompt';
+        btn.classList.remove('copied');
+      }, 2000);
+    }).catch(() => fallbackCopy(text, btn));
+  } else {
+    fallbackCopy(text, btn);
+  }
+}
+
+function fallbackCopy(text, btn) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    btn.textContent = '✓ Copiado';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 Copiar prompt';
+      btn.classList.remove('copied');
+    }, 2000);
+  } catch(e) {
+    btn.textContent = 'Selecciona el texto manualmente';
+  }
+  document.body.removeChild(ta);
+}
+
+// ============ CONFETTI ============
+const COLORS = ['#00D4FF','#FFE94A','#FFB5D8','#A8F5D0','#C8B5FF','#FFC9A8'];
+
+function confetti() {
+  for (let i = 0; i < 60; i++) {
+    setTimeout(() => createConfettiPiece(), i * 10);
+  }
+}
+
+function miniConfetti() {
+  for (let i = 0; i < 20; i++) {
+    setTimeout(() => createConfettiPiece(), i * 15);
+  }
+}
+
+function createConfettiPiece() {
+  const piece = document.createElement('div');
+  piece.className = 'confetti';
+  piece.style.background = COLORS[Math.floor(Math.random() * COLORS.length)];
+  piece.style.left = Math.random() * window.innerWidth + 'px';
+  piece.style.top = '-20px';
+  piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+  document.body.appendChild(piece);
+
+  const duration = 1500 + Math.random() * 1500;
+  const horizontal = (Math.random() - 0.5) * 200;
+
+  piece.animate([
+    { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
+    { transform: `translate(${horizontal}px, ${window.innerHeight + 100}px) rotate(${720}deg)`, opacity: 0 }
+  ], {
+    duration,
+    easing: 'cubic-bezier(0.5, 0, 0.5, 1)'
+  });
+
+  setTimeout(() => piece.remove(), duration);
+}
+
+// ============ PWA HINT ============
+function showInstallHint() {
+  // Detect iOS Safari (no beforeinstallprompt available)
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+
+  if (isIOS && !isStandalone) {
+    setTimeout(() => {
+      document.getElementById('install-hint').classList.add('show');
+    }, 2000);
+  }
+}
+
+// ============ INIT ============
+function init() {
+  load();
+  checkStreak();
+  setGreeting();
+  updateHeader();
+  renderTasks();
+  renderWeek();
+  renderQuarter('q3-2026');
+  renderGoals();
+  showInstallHint();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
+// Close modals by clicking outside
+document.querySelectorAll('.modal').forEach(m => {
+  m.addEventListener('click', (e) => {
+    if (e.target === m) {
+      m.classList.remove('show');
+    }
+  });
+});
+
+// Enter key in input modal
+document.getElementById('input-value').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') saveInput();
+});
+</script>
+
+</body>
+</html>
