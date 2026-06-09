@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#181442">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ivonne">
+<title>Ivonne · Roadmap €70K</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Ivonne","short_name":"Ivonne","start_url":".","display":"standalone","background_color":"%23181442","theme_color":"%23181442","icons":[{"src":"data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22><rect width=%22192%22 height=%22192%22 rx=%2240%22 fill=%22%23FF7A5C%22/><text x=%2296%22 y=%22128%22 font-size=%2280%22 text-anchor=%22middle%22>✨</text></svg>","sizes":"192x192","type":"image/svg+xml"}]}'>
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%23FF7A5C'/><text x='96' y='128' font-size='80' text-anchor='middle'>✨</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#181442;--bg-card:#221C54;--bg-soft:#1E1850;--bg-hover:#2C2568;
+  --ink:#F1EFFB;--ink-soft:#C7C2E6;--ink-mute:#948EBE;--ink-light:#6E6799;
+  --border:#332C6A;--border-soft:#2A235C;
+  --yellow:#FF7A5C;--yellow-soft:#3E2347;--yellow-deep:#FF9E84;
+  --blue:#7DB9F0;--blue-soft:#1F2C54;--blue-deep:#8FC0F2;
+  --mint:#A8E6C9;--mint-soft:#163528;--mint-deep:#74D6A8;
+  --pink:#F4B8C9;--pink-soft:#3C2233;--pink-deep:#F0A6BE;
+  --lav:#C9B8E8;--lav-soft:#2B2456;--lav-deep:#C3B0F0;
+  --peach:#FFCBA8;--peach-soft:#3C2A22;
+  --success:#5FD89A;--warn:#F0B05C;--danger:#F08A8A;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:contain}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;font-size:15px;line-height:1.55;min-height:100vh;padding-bottom:calc(78px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+.header{padding:18px 20px 14px;padding-top:calc(16px + env(safe-area-inset-top));background:var(--bg);position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border-soft)}
+.greeting{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.greeting-text{flex:1;min-width:0}
+.greeting-text .hi{font-size:13px;color:var(--ink-mute);font-weight:400;margin-bottom:1px}
+.greeting-text .name{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--ink);letter-spacing:-0.3px;line-height:1.1}
+.greeting-text .name em{font-style:italic;color:var(--yellow-deep)}
+.streak{display:flex;align-items:center;gap:5px;background:var(--yellow-soft);padding:6px 11px;border-radius:100px;font-size:13px;font-weight:600;color:var(--yellow-deep);flex-shrink:0}
+.metrics-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.metric-card{background:var(--bg-card);border:1px solid var(--border-soft);border-radius:10px;padding:8px 10px}
+.metric-label{font-size:9.5px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:0.8px;font-weight:600;margin-bottom:3px}
+.metric-bar-row{display:flex;align-items:center;gap:6px}
+.metric-bar{flex:1;height:5px;background:var(--bg-soft);border-radius:100px;overflow:hidden}
+.metric-fill{height:100%;border-radius:100px;transition:width 0.4s ease-out}
+.metric-fill.allianz{background:var(--blue-deep)}
+.metric-fill.vida{background:var(--mint-deep)}
+.metric-fill.over{background:var(--warn)}
+.metric-pct{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--ink);min-width:32px;text-align:right}
+.metric-pct.over{color:var(--warn)}
+.section{padding:0 20px;margin-bottom:22px}
+.section-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--ink-mute);margin-bottom:10px}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:8px}
+.page{display:none;animation:fadeIn 0.25s ease-out}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.page-head{padding:18px 20px 6px}
+.page-head h1{font-family:'Fraunces',serif;font-size:26px;font-weight:600;color:var(--ink);letter-spacing:-0.5px;line-height:1.1}
+.page-head .sub{font-size:13px;color:var(--ink-mute);margin-top:3px}
+
+/* TASK */
+.task{background:var(--bg-card);border:1px solid var(--border-soft);border-radius:10px;margin-bottom:6px;overflow:hidden;transition:all 0.15s}
+.task.key{border-left:3px solid var(--yellow-deep)}
+.task.done{opacity:0.55;background:var(--bg-soft)}
+.task-main{display:flex;gap:11px;padding:12px 14px;cursor:pointer;align-items:flex-start}
+.task-main:active{background:var(--bg-hover)}
+.checkbox{width:20px;height:20px;border:1.5px solid var(--ink-light);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s;background:transparent;margin-top:1px}
+.checkbox.checked{background:var(--success);border-color:var(--success)}
+.checkbox.checked::after{content:'✓';color:white;font-weight:700;font-size:12px}
+.task-body{flex:1;min-width:0}
+.task-title{font-weight:500;font-size:14px;color:var(--ink);line-height:1.4}
+.task.done .task-title{text-decoration:line-through;color:var(--ink-mute)}
+.task-meta{font-size:11px;color:var(--ink-mute);display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:3px}
+.task-time{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-mute)}
+.task-tag{font-size:10px;padding:1.5px 7px;border-radius:4px;font-weight:500;letter-spacing:0.2px}
+.task-tag.body{background:var(--mint-soft);color:var(--mint-deep)}
+.task-tag.love{background:var(--pink-soft);color:var(--pink-deep)}
+.task-tag.work{background:var(--blue-soft);color:var(--blue-deep)}
+.task-tag.freelance{background:var(--yellow-soft);color:var(--yellow-deep)}
+.task-tag.calm{background:var(--lav-soft);color:var(--lav-deep)}
+.task-tag.key{background:var(--yellow);color:#241947;font-weight:600}
+.task-how-toggle{font-size:11px;color:var(--blue-deep);font-weight:600;padding:0 14px 0 45px;margin-top:-2px;cursor:pointer;display:flex;align-items:center;gap:4px;height:0;overflow:hidden;transition:height 0.15s}
+.task.has-how .task-how-toggle{height:auto;padding-bottom:10px}
+.task-how{max-height:0;overflow:hidden;transition:max-height 0.3s ease-out;background:var(--bg-soft)}
+.task-how.open{max-height:600px}
+.task-mission{font-size:11.5px;color:var(--yellow-deep);font-weight:600;margin-top:3px;line-height:1.35}
+.task-how-inner{padding:12px 14px;font-size:12.5px;color:var(--ink-soft);line-height:1.55}
+.task-how-inner strong{color:var(--ink)}
+.task-how-prompt{background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:'JetBrains Mono',monospace;font-size:10.5px;line-height:1.5;color:var(--ink-soft);max-height:180px;overflow-y:auto;white-space:pre-wrap;word-break:break-word;margin-top:8px;-webkit-overflow-scrolling:touch}
+.copy-btn{margin-top:7px;background:var(--yellow);color:#241947;border:none;padding:8px 14px;border-radius:8px;font-weight:600;font-size:12px;cursor:pointer;transition:all 0.15s;width:100%}
+.copy-btn:active{transform:scale(0.97);opacity:0.85}
+.copy-btn.copied{background:var(--success)}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(24,20,66,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:7px 4px;padding-bottom:calc(7px + env(safe-area-inset-bottom));z-index:100}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:10px;cursor:pointer;transition:all 0.15s;color:var(--ink-mute);max-width:80px}
+.nav-item.active{color:var(--ink)}
+.nav-item.active .nav-icon{transform:scale(1.1)}
+.nav-icon{font-size:19px;line-height:1;transition:transform 0.15s}
+.nav-label{font-size:9px;font-weight:500;letter-spacing:0.1px;text-align:center}
+
+/* MANIFESTO */
+.manifesto{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:15px 17px;margin-bottom:14px}
+.manifesto-text{font-size:13.5px;line-height:1.6;color:var(--ink);font-family:'Fraunces',serif;font-style:italic}
+.manifesto-text strong{color:var(--yellow-deep);font-weight:600;font-style:normal}
+
+/* MODE TABS */
+.mode-row{display:flex;gap:6px;padding:0 20px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mode-row::-webkit-scrollbar{display:none}
+.mode-tab{background:var(--bg-card);border:1px solid var(--border-soft);border-radius:100px;padding:7px 14px;cursor:pointer;flex-shrink:0;transition:all 0.15s;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--ink-soft)}
+.mode-tab.active{background:var(--yellow);color:#241947;border-color:var(--yellow)}
+.mode-tab .emoji{font-size:14px}
+.mode-desc{background:var(--bg-soft);border-radius:10px;padding:12px 15px;margin-bottom:14px;font-size:12.5px;color:var(--ink-soft);line-height:1.55}
+.mode-desc strong{color:var(--ink);font-weight:600}
+
+/* TOMORROW PREVIEW */
+.tomorrow-preview{background:var(--mint-soft);border:1px solid var(--mint);border-radius:11px;padding:13px 15px;margin-bottom:12px}
+.tomorrow-title{font-family:'Fraunces',serif;font-size:14px;font-weight:600;color:var(--mint-deep);margin-bottom:8px}
+.tomorrow-task{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;color:var(--ink-soft);border-bottom:1px solid rgba(255,255,255,0.12)}
+.tomorrow-task:last-child{border-bottom:none}
+.tomorrow-task-time{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--mint-deep);font-weight:500}
+
+/* JOURNALING */
+.journal-tabs{display:flex;gap:6px;padding:0 20px;margin-bottom:16px}
+.journal-tab{flex:1;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:12px;padding:12px;cursor:pointer;text-align:center;transition:all 0.15s}
+.journal-tab.active.work{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-deep)}
+.journal-tab.active.night{background:var(--lav-soft);border-color:var(--lav);color:var(--lav-deep)}
+.journal-tab .jt-emoji{font-size:24px;margin-bottom:4px}
+.journal-tab .jt-title{font-family:'Fraunces',serif;font-size:14px;font-weight:600}
+.journal-tab .jt-sub{font-size:10px;color:var(--ink-mute);margin-top:2px}
+.journal-tab.done::after{content:' ✓';color:var(--success)}
+.cierre-section{margin-bottom:18px}
+.cierre-q{font-family:'Fraunces',serif;font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:8px;line-height:1.35}
+.cierre-hint{font-size:11.5px;color:var(--ink-mute);margin-top:-4px;margin-bottom:10px;line-height:1.4}
+.mood-row{display:flex;gap:6px;justify-content:space-between;margin-bottom:6px}
+.mood-btn{flex:1;aspect-ratio:1;background:var(--bg-soft);border:1px solid var(--border-soft);border-radius:10px;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.mood-btn:active{transform:scale(0.92)}
+.mood-btn.selected{background:var(--yellow);border-color:var(--yellow-deep);transform:scale(1.05)}
+.cierre-textarea{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:9px;padding:10px;font-size:14px;font-family:'Inter',sans-serif;outline:none;resize:vertical;min-height:55px;color:var(--ink)}
+.cierre-textarea:focus{border-color:var(--yellow)}
+.task-input-row{display:flex;gap:6px;margin-bottom:6px;align-items:center}
+.task-input{flex:1;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:14px;font-family:'Inter',sans-serif;outline:none;color:var(--ink)}
+.task-input:focus{border-color:var(--yellow)}
+.task-time-input{width:74px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:9px 6px;font-size:13px;font-family:'JetBrains Mono',monospace;outline:none;color:var(--ink);text-align:center}
+.task-cat-select{width:90px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:9px 4px;font-size:11px;outline:none;color:var(--ink)}
+.task-input-remove{background:var(--bg-soft);border:1px solid var(--border-soft);width:30px;height:36px;border-radius:8px;cursor:pointer;color:var(--ink-mute);font-size:16px;flex-shrink:0}
+.add-task-btn{background:var(--bg-soft);border:1px dashed var(--border);color:var(--ink-soft);padding:9px;border-radius:8px;width:100%;cursor:pointer;font-size:12.5px;font-weight:500;margin-top:4px}
+.save-btn{border:none;padding:13px;border-radius:11px;cursor:pointer;font-weight:600;font-size:14px;width:100%;margin-top:6px;transition:all 0.15s}
+.save-btn:active{transform:scale(0.98)}
+.save-btn.work{background:#2E7AC4;color:#fff}
+.save-btn.night{background:#6F54A6;color:#fff}
+
+/* ACHIEVEMENTS */
+.phase-tabs{display:flex;gap:5px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.phase-tabs::-webkit-scrollbar{display:none}
+.phase-tab{background:var(--bg-card);border:1px solid var(--border-soft);color:var(--ink-soft);padding:7px 13px;border-radius:100px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all 0.15s}
+.phase-tab.active{background:var(--yellow);color:#241947;border-color:var(--yellow)}
+.quarter{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.quarter.current{border-color:var(--yellow-deep);background:var(--yellow-soft)}
+.quarter.locked{opacity:0.65}
+.quarter-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;gap:8px}
+.quarter-q{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;color:var(--ink-mute);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.quarter-title{font-family:'Fraunces',serif;font-size:16px;font-weight:600;color:var(--ink);line-height:1.25}
+.quarter-badge{font-size:11px;background:var(--bg-card);border:1px solid var(--border);color:var(--ink);padding:3px 9px;border-radius:100px;font-weight:600;white-space:nowrap;flex-shrink:0}
+.quarter-objective{font-size:13px;color:var(--ink-soft);margin-bottom:11px;line-height:1.55}
+.kpi-list{display:flex;flex-direction:column;gap:4px}
+.kpi-item{display:flex;justify-content:space-between;font-size:12.5px;align-items:center;padding:7px 11px;background:var(--bg-card);border:1px solid var(--border-soft);border-radius:7px;gap:8px}
+.kpi-label{color:var(--ink-soft);flex:1}
+.kpi-target{font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--ink);font-size:11.5px;text-align:right;white-space:nowrap}
+.goal-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:10px}
+.goal-card.priority{border-color:var(--yellow-deep);background:linear-gradient(135deg, var(--bg-card), var(--yellow-soft))}
+.goal-card.stretch{border-color:var(--pink);background:linear-gradient(135deg, var(--bg-card), var(--pink-soft))}
+.goal-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:11px}
+.goal-icon{width:38px;height:38px;border-radius:10px;background:var(--bg-soft);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.goal-body{flex:1;min-width:0}
+.goal-title{font-family:'Fraunces',serif;font-size:15.5px;font-weight:600;margin-bottom:3px;line-height:1.25;color:var(--ink)}
+.goal-deadline{font-size:11px;color:var(--ink-mute)}
+.goal-progress-bar{background:var(--bg-soft);height:8px;border-radius:100px;overflow:hidden;border:1px solid var(--border-soft)}
+.goal-progress-fill{height:100%;background:var(--blue);border-radius:100px;transition:width 0.6s ease-out}
+.goal-card.priority .goal-progress-fill{background:var(--yellow-deep)}
+.goal-card.stretch .goal-progress-fill{background:var(--pink)}
+.goal-progress-text{display:flex;justify-content:space-between;margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--ink-mute)}
+.goal-current{color:var(--ink);font-weight:600}
+.goal-update-btn{margin-top:10px;background:var(--yellow);border:none;color:#241947;padding:9px;border-radius:9px;width:100%;cursor:pointer;font-weight:600;font-size:12.5px}
+.goal-update-btn:active{transform:scale(0.98);opacity:0.85}
+
+/* MOOD CHARTS */
+.filter-row{display:flex;gap:5px;padding:0 20px;margin-bottom:16px}
+.filter-tab{flex:1;background:var(--bg-card);border:1px solid var(--border-soft);color:var(--ink-soft);padding:8px 4px;border-radius:9px;font-size:11.5px;font-weight:600;cursor:pointer;text-align:center;transition:all 0.15s}
+.filter-tab.active{background:var(--yellow);color:#241947;border-color:var(--yellow)}
+.chart-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
+.chart-title{font-family:'Fraunces',serif;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.chart-sub{font-size:11.5px;color:var(--ink-mute);margin-bottom:14px}
+.chart-area{display:flex;align-items:flex-end;gap:4px;height:120px;margin-bottom:8px}
+.chart-bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end}
+.chart-bars{display:flex;gap:2px;align-items:flex-end;height:100%;width:100%;justify-content:center}
+.chart-bar{width:8px;border-radius:3px 3px 0 0;transition:height 0.5s ease-out;min-height:2px}
+.chart-bar.allianz{background:var(--blue-deep)}
+.chart-bar.vida{background:var(--mint-deep)}
+.chart-bar.mood-work{background:var(--blue)}
+.chart-bar.mood-night{background:var(--lav)}
+.chart-label{font-size:9px;color:var(--ink-mute);font-family:'JetBrains Mono',monospace}
+.chart-legend{display:flex;gap:14px;font-size:11px;color:var(--ink-soft);justify-content:center;margin-top:6px}
+.chart-legend-item{display:flex;align-items:center;gap:5px}
+.chart-legend-dot{width:9px;height:9px;border-radius:2px}
+.chart-empty{text-align:center;padding:30px 20px;color:var(--ink-mute);font-size:13px}
+.chart-avg{display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid var(--border-soft);margin-top:10px}
+.chart-avg-item{text-align:center}
+.chart-avg-val{font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--ink)}
+.chart-avg-lbl{font-size:10px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:0.6px;margin-top:2px}
+
+/* MONEY */
+.money-reminder{background:var(--yellow-soft);border:1px solid var(--yellow);border-radius:12px;padding:13px 15px;margin-bottom:16px;font-size:13px;color:var(--ink);line-height:1.5}
+.money-reminder strong{color:var(--yellow-deep)}
+.money-reminder.active{background:var(--mint-soft);border-color:var(--mint)}
+.money-form-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
+.money-form-title{font-family:'Fraunces',serif;font-size:16px;font-weight:600;color:var(--ink);margin-bottom:12px}
+.money-input-group{margin-bottom:12px}
+.money-input-label{font-size:12px;color:var(--ink-soft);font-weight:500;margin-bottom:5px;display:block}
+.money-input{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:15px;font-family:'JetBrains Mono',monospace;outline:none;color:var(--ink)}
+.money-input:focus{border-color:var(--yellow)}
+.money-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.money-card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:13px 14px}
+.money-card .label{font-size:10px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:5px}
+.money-card .value{font-family:'Fraunces',serif;font-size:21px;font-weight:600;line-height:1;color:var(--ink)}
+.money-card .delta{font-size:10.5px;margin-top:5px;color:var(--ink-mute);font-weight:400}
+.money-card.income .value{color:var(--success)}
+.money-card.expense .value{color:var(--danger)}
+.money-card.net .value{color:var(--blue-deep)}
+.money-card.goal .value{color:var(--yellow-deep)}
+.number-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border-soft);font-size:13px;gap:8px}
+.number-row:last-child{border-bottom:none}
+.number-row.total{padding-top:11px;font-weight:700;font-size:13.5px}
+.number-label{color:var(--ink-soft);flex:1}
+.number-value{font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--ink);font-size:12px;white-space:nowrap}
+.number-value.positive{color:var(--success)}
+.number-value.negative{color:var(--danger)}
+.month-history{display:flex;gap:4px;align-items:flex-end;height:80px;margin:14px 0 8px}
+.month-bar-group{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:3px}
+.month-bar{width:100%;max-width:24px;border-radius:4px 4px 0 0;min-height:2px;transition:height 0.5s}
+.month-bar.net-pos{background:var(--success)}
+.month-bar.net-neg{background:var(--danger)}
+.month-label{font-size:9px;color:var(--ink-mute);font-family:'JetBrains Mono',monospace}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(42,42,40,0.65);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-content{background:var(--bg-card);border-radius:20px;padding:24px 22px;max-width:360px;width:100%;text-align:center;animation:popIn 0.4s cubic-bezier(0.34,1.56,0.64,1)}
+@keyframes popIn{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-emoji{font-size:48px;margin-bottom:10px;display:inline-block}
+.modal-title{font-family:'Fraunces',serif;font-size:21px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+.modal-text{font-size:13px;color:var(--ink-soft);margin-bottom:16px;line-height:1.5}
+.modal-btn{background:var(--yellow);color:#241947;border:none;padding:11px 22px;border-radius:10px;font-weight:600;font-size:13px;cursor:pointer;width:100%}
+.modal-btn.secondary{background:var(--bg-soft);color:var(--ink);border:1px solid var(--border)}
+.modal-btn-row{display:flex;gap:7px;margin-top:6px}
+.input-modal-content input{width:100%;background:var(--bg-card);border:1px solid var(--border);color:var(--ink);padding:11px;border-radius:9px;font-size:16px;margin-bottom:11px;outline:none}
+.sleep-section{background:var(--lav-soft);border-radius:13px;padding:14px 16px;margin-bottom:14px}
+.sleep-title{font-family:'Fraunces',serif;font-size:14px;font-weight:600;color:var(--lav-deep);margin-bottom:5px}
+.sleep-text{font-size:12.5px;color:var(--ink-soft);line-height:1.55}
+.sleep-text strong{color:var(--ink)}
+.sleep-action{margin-top:10px;display:flex;gap:7px}
+.sleep-input{flex:1;background:var(--bg-card);border:1px solid var(--border);color:var(--ink);padding:9px 11px;border-radius:8px;font-size:14px;font-family:'JetBrains Mono',monospace;outline:none}
+.sleep-btn{background:#6F54A6;color:#fff;border:none;padding:9px 14px;border-radius:8px;font-weight:600;font-size:11.5px;cursor:pointer}
+.sleep-current{margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mute)}
+.sleep-current strong{color:var(--lav-deep)}
+.install-hint{background:var(--blue-soft);border-radius:10px;padding:11px 13px;font-size:12px;color:var(--blue-deep);margin-bottom:12px;display:none;line-height:1.5}
+.install-hint.show{display:block}
+@media(min-width:480px){body{max-width:480px;margin:0 auto;border-left:1px solid var(--border);border-right:1px solid var(--border);background:var(--bg)}.nav{max-width:480px;margin:0 auto;left:50%;transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="greeting">
+    <div class="greeting-text">
+      <div class="hi" id="greeting-hi">Buenos días</div>
+      <div class="name">Ivonne <em>✨</em></div>
+    </div>
+    <div class="streak"><span id="streak-num">0</span> 🔥</div>
+  </div>
+  <div class="metrics-row">
+    <div class="metric-card">
+      <div class="metric-label">Allianz hoy</div>
+      <div class="metric-bar-row"><div class="metric-bar"><div class="metric-fill allianz" id="metric-allianz-fill" style="width:0%"></div></div><div class="metric-pct" id="metric-allianz-pct">0%</div></div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Vida · Salud · Negocio</div>
+      <div class="metric-bar-row"><div class="metric-bar"><div class="metric-fill vida" id="metric-vida-fill" style="width:0%"></div></div><div class="metric-pct" id="metric-vida-pct">0%</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 1. DAILY ============ -->
+<div class="page active" id="page-daily">
+  <div class="install-hint" id="install-hint">💡 Compartir → Añadir a pantalla de inicio para instalarla como app</div>
+
+  <div class="section" style="margin-top:14px">
+    <div class="manifesto">
+      <div class="manifesto-text"><strong>Aquí se premia volver, no la perfección.</strong> Si Vida supera a Allianz, vas bien. Si Allianz se dispara y Vida cae, tu cuerpo te avisa. Balance, no exceso.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="tomorrow-preview" id="tomorrow-preview" style="display:none">
+      <div class="tomorrow-title">📅 Lo que planificaste anoche para hoy</div>
+      <div id="tomorrow-tasks"></div>
+    </div>
+  </div>
+
+  <div class="mode-row">
+    <div class="mode-tab" data-mode="home" onclick="setMode('home')"><span class="emoji">🏠</span> Casa</div>
+    <div class="mode-tab" data-mode="office" onclick="setMode('office')"><span class="emoji">🏢</span> Oficina</div>
+    <div class="mode-tab" data-mode="saturday" onclick="setMode('saturday')"><span class="emoji">⚡</span> Sábado</div>
+    <div class="mode-tab" data-mode="sunday" onclick="setMode('sunday')"><span class="emoji">🌿</span> Domingo</div>
+  </div>
+
+  <div class="section">
+    <div class="mode-desc" id="mode-desc"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Bloques del día</div>
+    <div id="today-tasks"></div>
+  </div>
+
+  <div class="section">
+    <div class="sleep-section">
+      <div class="sleep-title">🌙 Acostarse 21:00 · Levantar 5:00</div>
+      <div class="sleep-text">Aleyda cubre mamá, cocina, casa. <strong>Cena 30 min, ducha 30 min</strong>, cama.</div>
+      <div class="sleep-action"><input type="time" class="sleep-input" id="sleep-time"><button class="sleep-btn" onclick="logSleep()">Registrar</button></div>
+      <div class="sleep-current" id="sleep-current">Anoche: —</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 2. JOURNALING + PLANNING ============ -->
+<div class="page" id="page-journal">
+  <div class="page-head">
+    <h1>Journaling</h1>
+    <div class="sub">Reflexiona el día y planifica el siguiente</div>
+  </div>
+
+  <div class="journal-tabs">
+    <div class="journal-tab work active" id="jtab-work" onclick="switchJournal('work')">
+      <div class="jt-emoji">💼</div>
+      <div class="jt-title">Cierre Allianz</div>
+      <div class="jt-sub">~5 min · al salir</div>
+    </div>
+    <div class="journal-tab night" id="jtab-night" onclick="switchJournal('night')">
+      <div class="jt-emoji">🌙</div>
+      <div class="jt-title">Cierre noche</div>
+      <div class="jt-sub">~10 min · antes dormir</div>
+    </div>
+  </div>
+
+  <!-- WORK JOURNAL -->
+  <div id="journal-work">
+    <div class="section">
+      <div class="cierre-section">
+        <div class="cierre-q">¿Cómo te sentiste hoy en Allianz?</div>
+        <div class="mood-row" id="work-mood-row"></div>
+      </div>
+      <div class="cierre-section">
+        <div class="cierre-q">¿Qué saqué adelante hoy?</div>
+        <textarea class="cierre-textarea" id="work-done" placeholder="2-3 cosas que hiciste bien..."></textarea>
+      </div>
+      <div class="cierre-section">
+        <div class="cierre-q">3 prioridades Allianz para mañana</div>
+        <div class="cierre-hint">Para llegar con la cabeza clara</div>
+        <div class="task-input-row"><input class="task-input wp" placeholder="Prioridad 1..."></div>
+        <div class="task-input-row"><input class="task-input wp" placeholder="Prioridad 2..."></div>
+        <div class="task-input-row"><input class="task-input wp" placeholder="Prioridad 3..."></div>
+      </div>
+      <button class="save-btn work" onclick="saveWork()">Guardar cierre Allianz</button>
+    </div>
+  </div>
+
+  <!-- NIGHT JOURNAL -->
+  <div id="journal-night" style="display:none">
+    <div class="section">
+      <div class="cierre-section">
+        <div class="cierre-q">¿Cómo te sientes ahora?</div>
+        <div class="cierre-hint">Cuerpo, mente, corazón en general</div>
+        <div class="mood-row" id="night-mood-row"></div>
+      </div>
+      <div class="cierre-section">
+        <div class="cierre-q">Una cosa por la que estoy agradecida</div>
+        <textarea class="cierre-textarea" id="night-gratitude" placeholder="Algo pequeño o grande..."></textarea>
+      </div>
+      <div class="cierre-section">
+        <div class="cierre-q">¿Qué necesita mi cuerpo mañana?</div>
+        <div class="cierre-hint">Más sueño · agua · estiramiento · descanso...</div>
+        <textarea class="cierre-textarea" id="night-body" placeholder="Una sola cosa..."></textarea>
+      </div>
+      <div class="cierre-section">
+        <div class="cierre-q">Plan de mañana · Vida · Salud · Negocio</div>
+        <div class="cierre-hint">Tarea + hora + tipo. Aparecerán en Daily mañana y puedes exportarlas al calendario</div>
+        <div id="night-tasks">
+          <div class="task-input-row">
+            <input class="task-input" placeholder="Tarea..." data-field="task">
+            <input class="task-time-input" placeholder="HH:MM" data-field="time">
+            <button class="task-input-remove" onclick="this.parentElement.remove()">×</button>
+          </div>
+        </div>
+        <button class="add-task-btn" onclick="addNightTask()">+ Añadir tarea</button>
+      </div>
+      <button class="save-btn night" onclick="saveNight()">Guardar + exportar al calendario 📅</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 3. ACHIEVEMENTS ============ -->
+<div class="page" id="page-achievements">
+  <div class="page-head">
+    <h1>Logros</h1>
+    <div class="sub">Tu camino hacia €70K</div>
+  </div>
+
+  <div class="section" style="margin-top:8px">
+    <div class="section-title">Roadmap por trimestre</div>
+    <div class="phase-tabs" id="phase-tabs">
+      <div class="phase-tab active" data-q="q3-2026">Q3 26</div>
+      <div class="phase-tab" data-q="q4-2026">Q4 26</div>
+      <div class="phase-tab" data-q="q1-2027">Q1 27</div>
+      <div class="phase-tab" data-q="q2-2027">Q2 27</div>
+      <div class="phase-tab" data-q="q3-2027">Q3 27</div>
+      <div class="phase-tab" data-q="q4-2027">Q4 27</div>
+    </div>
+    <div id="quarters-content"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Metas</div>
+    <div class="goal-card priority">
+      <div class="goal-header"><div class="goal-icon">💎</div><div class="goal-body"><div class="goal-title">€70K netos 2027</div><div class="goal-deadline">oficial · 31 Dic 2027</div></div></div>
+      <div class="goal-progress-bar"><div class="goal-progress-fill" id="goal-70k-fill" style="width:0%"></div></div>
+      <div class="goal-progress-text"><span class="goal-current">€<span id="goal-70k-current">0</span></span><span>de €70.000</span></div>
+      <button class="goal-update-btn" onclick="updateGoal('70k')">+ Factura cobrada</button>
+    </div>
+    <div class="goal-card stretch">
+      <div class="goal-header"><div class="goal-icon">🌟</div><div class="goal-body"><div class="goal-title">€80K netos 2027</div><div class="goal-deadline">stretch · si 5am funciona</div></div></div>
+      <div class="goal-progress-bar"><div class="goal-progress-fill" id="goal-80k-fill" style="width:0%"></div></div>
+      <div class="goal-progress-text"><span class="goal-current">€<span id="goal-80k-current">0</span></span><span>de €80.000</span></div>
+    </div>
+    <div class="goal-card">
+      <div class="goal-header"><div class="goal-icon">🏥</div><div class="goal-body"><div class="goal-title">Operación · 23 Oct</div><div class="goal-deadline">€13.500</div></div></div>
+      <div class="goal-progress-bar"><div class="goal-progress-fill" id="goal-op-fill" style="width:0%"></div></div>
+      <div class="goal-progress-text"><span class="goal-current">€<span id="goal-op-current">0</span></span><span>de €13.500</span></div>
+      <button class="goal-update-btn" onclick="updateGoal('op')">+ Reservado</button>
+    </div>
+    <div class="goal-card">
+      <div class="goal-header"><div class="goal-icon">💳</div><div class="goal-body"><div class="goal-title">Liquidar deuda €20K</div><div class="goal-deadline">cuota €556/mes</div></div></div>
+      <div class="goal-progress-bar"><div class="goal-progress-fill" id="goal-debt-fill" style="width:0%"></div></div>
+      <div class="goal-progress-text"><span class="goal-current">€<span id="goal-debt-current">0</span> extra</span><span>de €20.000</span></div>
+      <button class="goal-update-btn" onclick="updateGoal('debt')">+ Pago extra</button>
+    </div>
+    <div class="goal-card">
+      <div class="goal-header"><div class="goal-icon">💝</div><div class="goal-body"><div class="goal-title">Aleyda sueldo digno</div><div class="goal-deadline">€200 → €600/mes</div></div></div>
+      <div class="goal-progress-bar"><div class="goal-progress-fill" id="goal-aleyda-fill" style="width:33%"></div></div>
+      <div class="goal-progress-text"><span class="goal-current">€<span id="goal-aleyda-current">200</span>/mes</span><span>de €600</span></div>
+      <button class="goal-update-btn" onclick="updateGoal('aleyda')">Actualizar</button>
+    </div>
+    <div class="goal-card">
+      <div class="goal-header"><div class="goal-icon">🏠</div><div class="goal-body"><div class="goal-title">Casa Venezuela</div><div class="goal-deadline">target jun-jul 2026</div></div></div>
+      <div class="goal-progress-bar"><div class="goal-progress-fill" id="goal-venezuela-fill" style="width:0%"></div></div>
+      <div class="goal-progress-text"><span class="goal-current">€<span id="goal-venezuela-current">0</span>/año</span><span>de €10.800</span></div>
+      <button class="goal-update-btn" onclick="updateGoal('venezuela')">+ Mes cobrado</button>
+    </div>
+    <div class="goal-card">
+      <div class="goal-header"><div class="goal-icon">🏘️</div><div class="goal-body"><div class="goal-title">5 propiedades</div><div class="goal-deadline">meta 2030</div></div></div>
+      <div class="goal-progress-bar"><div class="goal-progress-fill" style="width:20%"></div></div>
+      <div class="goal-progress-text"><span class="goal-current">1 / 5</span><span>foundation</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 4. MOOD CHARTS ============ -->
+<div class="page" id="page-mood">
+  <div class="page-head">
+    <h1>Evolución</h1>
+    <div class="sub">Cómo te sientes y cómo avanzas</div>
+  </div>
+
+  <div class="filter-row">
+    <div class="filter-tab active" data-filter="daily" onclick="setFilter('daily')">Día</div>
+    <div class="filter-tab" data-filter="weekly" onclick="setFilter('weekly')">Semana</div>
+    <div class="filter-tab" data-filter="monthly" onclick="setFilter('monthly')">Mes</div>
+    <div class="filter-tab" data-filter="quarterly" onclick="setFilter('quarterly')">Trimestre</div>
+  </div>
+
+  <div class="section">
+    <div class="chart-card">
+      <div class="chart-title">Balance: Allianz vs Vida</div>
+      <div class="chart-sub" id="balance-sub">% de tareas completadas</div>
+      <div class="chart-area" id="balance-chart"></div>
+      <div class="chart-legend">
+        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--blue-deep)"></div> Allianz</div>
+        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--mint-deep)"></div> Vida·Salud·Negocio</div>
+      </div>
+      <div class="chart-avg" id="balance-avg"></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Ánimo</div>
+      <div class="chart-sub">Allianz (azul) vs noche general (lila) · escala 1-5</div>
+      <div class="chart-area" id="mood-chart"></div>
+      <div class="chart-legend">
+        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--blue)"></div> Allianz</div>
+        <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--lav)"></div> Noche</div>
+      </div>
+      <div class="chart-avg" id="mood-avg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 5. MONEY ============ -->
+<div class="page" id="page-money">
+  <div class="page-head">
+    <h1>Dinero</h1>
+    <div class="sub">Ingresos, egresos y objetivos</div>
+  </div>
+
+  <div class="section" style="margin-top:8px">
+    <div class="money-reminder" id="money-reminder"></div>
+
+    <div class="money-grid">
+      <div class="money-card income"><div class="label">Ingresos mes</div><div class="value">€<span id="m-income">0</span></div><div class="delta" id="m-month-label">—</div></div>
+      <div class="money-card expense"><div class="label">Egresos mes</div><div class="value">€<span id="m-expense">0</span></div><div class="delta">gastos totales</div></div>
+      <div class="money-card net"><div class="label">Neto mes</div><div class="value">€<span id="m-net">0</span></div><div class="delta" id="m-net-label">—</div></div>
+      <div class="money-card goal"><div class="label">Meta 2027</div><div class="value">€70K</div><div class="delta">stretch €80K</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="money-form-card">
+      <div class="money-form-title">Registrar el mes</div>
+      <div class="money-input-group">
+        <label class="money-input-label">💰 Ingresos del mes (€)</label>
+        <input type="number" class="money-input" id="input-income" placeholder="Allianz + freelance + Venezuela + Lucy" inputmode="decimal">
+      </div>
+      <div class="money-input-group">
+        <label class="money-input-label">💸 Egresos del mes (€)</label>
+        <input type="number" class="money-input" id="input-expense" placeholder="Todos los gastos del mes" inputmode="decimal">
+      </div>
+      <button class="save-btn night" style="background:#E85A3C" onclick="saveMoneyMonth()">Guardar mes</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Evolución mensual neta</div>
+    <div class="chart-card">
+      <div class="month-history" id="money-history"></div>
+      <div style="font-size:11px;color:var(--ink-mute);text-align:center">Verde = mes positivo · Rojo = mes en negativo</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Cómo llegar a €70K netos 2027</div>
+    <div class="card">
+      <div class="number-row"><span class="number-label">Allianz neto</span><span class="number-value positive">€35.940</span></div>
+      <div class="number-row"><span class="number-label">Consultoría 6h/sem</span><span class="number-value positive">€15.000</span></div>
+      <div class="number-row"><span class="number-label">PawBooking Q2 2027</span><span class="number-value positive">€9.000</span></div>
+      <div class="number-row"><span class="number-label">Venezuela (12 meses)</span><span class="number-value positive">€10.800</span></div>
+      <div class="number-row total"><span class="number-label">TOTAL oficial</span><span class="number-value positive">€70.740</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Picos 2026 a recordar</div>
+    <div class="card">
+      <div class="number-row"><span class="number-label">📅 Hacienda Junio (Renta)</span><span class="number-value negative">€800</span></div>
+      <div class="number-row"><span class="number-label">🏥 Operación Octubre</span><span class="number-value negative">€13.500</span></div>
+      <div class="number-row"><span class="number-label">📅 Hacienda Noviembre</span><span class="number-value negative">€560</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-item active" data-page="daily"><div class="nav-icon">☀️</div><div class="nav-label">Daily</div></div>
+  <div class="nav-item" data-page="journal"><div class="nav-icon">📓</div><div class="nav-label">Journal</div></div>
+  <div class="nav-item" data-page="achievements"><div class="nav-icon">🏆</div><div class="nav-label">Logros</div></div>
+  <div class="nav-item" data-page="mood"><div class="nav-icon">📊</div><div class="nav-label">Evolución</div></div>
+  <div class="nav-item" data-page="money"><div class="nav-icon">€</div><div class="nav-label">Dinero</div></div>
+</div>
+
+<!-- MODALS -->
+<div class="modal" id="input-modal">
+  <div class="modal-content input-modal-content">
+    <div class="modal-title" id="input-title" style="font-size:17px;margin-bottom:12px">Actualizar</div>
+    <input type="number" id="input-value" placeholder="0" inputmode="decimal">
+    <div class="modal-btn-row"><button class="modal-btn secondary" onclick="closeModal('input-modal')">Cancelar</button><button class="modal-btn" onclick="saveInput()">Guardar</button></div>
+  </div>
+</div>
+<div class="modal" id="toast-modal">
+  <div class="modal-content">
+    <div class="modal-emoji" id="toast-emoji">✨</div>
+    <div class="modal-title" id="toast-title">¡Bien!</div>
+    <div class="modal-text" id="toast-text">Cada paso cuenta.</div>
+    <button class="modal-btn" onclick="closeModal('toast-modal')">Seguir</button>
+  </div>
+</div>
+
+<script>
+const SK='ivonne_app_v5';
+let state={streak:0,lastActiveDate:null,tasksCompleted:{},goals:{'70k':0,'op':0,'debt':0,'aleyda':200,'venezuela':0},freelanceMonth:0,currentInput:null,currentMode:'auto',lastSleep:null,cierres:{},money:{}};
+function load(){try{const s=localStorage.getItem(SK);if(s)state=Object.assign(state,JSON.parse(s));}catch(e){}}
+function save(){try{localStorage.setItem(SK,JSON.stringify(state));}catch(e){}}
+
+// PROMPTS for "how to" dropdowns
+const PROMPTS={
+  freelance:{title:'Cómo aprovechar el bloque freelance',text:'Usa este bloque para UNA de estas 3 cosas (en orden de prioridad cuando arrancas):\n\n1. CONTENIDO LinkedIn EN (construye autoridad inbound)\n2. PROPUESTA o entregable de cliente\n3. APRENDER algo técnico para un proyecto\n\nPrompt para generar post LinkedIn:',prompt:'Genera un post LinkedIn en INGLÉS (200-280 palabras) para posicionarme como AI Operations Consultant para scale-ups europeas (UK/DE/NL).\n\nTema de hoy: [TEMA]\nEstructura: Hook 1 línea + body paso a paso + CTA suave + 2-3 hashtags integrados.\nMi background: 5+ años AI & Automation en Allianz. Tono: senior pero accesible. Máximo 1-2 emojis.'},
+  whatsapp:{title:'Sistema WhatsApp mesada mamá',text:'Configúralo una vez con Claude Code. Después cada lunes genera los mensajes y tú solo das clic para enviar.',prompt:'Crea sistema Claude Code para mesada mamá:\n- Registro mensual: Lucy €70 · Haiboris €70 · Maggie €60 (total €200)\n- Cada lunes genera 4 mensajes WhatsApp DISTINTOS, naturales y cálidos: 3 individuales (saludo + monto pendiente + enlace Wise + cierre cariñoso) + 1 grupo familiar resumen\n- NUNCA mismo tono. 8 variantes por persona.\n- Output: texto para copiar/pegar en mi WhatsApp normal\n- Si no paga: monto acumula, nunca baja\nStack: Claude API + Google Sheets + Node.js en VPS Hostinger Docker.'},
+  inmobiliaria:{title:'Sistema seguimiento Venezuela',text:'Para que la casa se alquile lo antes posible. Mensajes naturales + registro + anuncios paralelos.',prompt:'Sistema seguimiento inmobiliaria Venezuela:\n- USD 1.500/mes (negociable 1.350), en cartera desde 4 mayo 2026\n- Google Sheets: fecha · tipo · pregunta · respuesta · visitas · plataformas · acciones\n- 12 plantillas DISTINTAS cada 2 semanas, tono natural, UNA pregunta por mensaje\n- Señales rojas: +5 días sin respuesta escalar · +30 días 0 visitas reunión · +60 días otra inmobiliaria\n- Anuncios paralelos: Inmuebles24 · MercadoLibre VE · FB Marketplace · LinkedIn expat\n- Plantilla email fotógrafo USD 30-50'},
+  consulting:{title:'Toolkit consulting completo',text:'Templates production-ready: pitch, contratos GDPR/AI Act, pricing, propuestas.',prompt:'Crea toolkit freelance AI consultant para scale-ups europeas:\n1. Pitch deck 10 láminas\n2. Project debriefing 1 página\n3. Contrato GDPR + EU AI Act (vigor 2 ago 2026)\n4. Pricing: €100/120/140 hora · Audit €3.500-5K · Build €8-18K · Retainer €1.500-3.500/mes\n5. Cartera servicios 1 página\n6. Communication plan stakeholders\n7. Security checklist\n8. Proposal template 1 página\nMarkdown listo para PDF + Google Docs.'},
+  alta:{title:'Alta autónoma + gestoría',text:'Tarifa plana 2026: €88,64/mes el primer año. Hazlo en sede.seg-social.gob.es o con gestoría (~€50/mes).',prompt:'Explícame paso a paso cómo darme de alta como autónoma en España en 2026:\n- No he sido autónoma en +5 años (tengo derecho a tarifa plana €88,64/mes)\n- Soy asalariada en Allianz (pluriactividad)\n- Actividad: consultoría AI & automation\nDame: epígrafe IAE correcto, modelos a presentar (036/037, 130), plazos, y si me conviene gestoría o hacerlo sola.'},
+  marca:{title:'Decidir nombre de marca',text:'5 opciones: Lumira (favorita), Solva, Kairo, Mavela, Otia. Verifica dominio en Namecheap antes de comprar.',prompt:'Ayúdame a elegir entre estos nombres de marca para mi consultoría AI: Lumira, Solva, Kairo, Mavela, Otia.\n\nCriterios: corto, pronunciable EN/ES, inspirado en abundancia consciente + tiempo libre + IA que libera.\n\nPara cada uno dime: disponibilidad probable de dominio .com/.co/.ai, asociaciones positivas/negativas, y cuál recomiendas para targeting UK/DE/NL. Dame tu top 2.'}
+};
+
+// FREELANCE PLAN — misión específica por día de la semana (0=Dom ... 6=Sáb)
+// Motor de contenido inbound: 3 posts/sem + newsletter + activo + build grande + planning
+const FREELANCE_PLAN={
+  1:{
+    title:'🎯 Lunes · Post ancla de la semana',
+    text:'<strong>Misión (2.5h):</strong> Escribe el post más fuerte de la semana — un <strong>framework o mental model</strong> en inglés. Es el que más autoridad construye. Publícalo a media mañana (9-10h UK). Guarda 30 min para responder comentarios al mediodía.',
+    prompt:'Genera un post LinkedIn en INGLÉS (220-280 palabras) tipo "framework / mental model" para posicionarme como AI Operations Consultant para scale-ups europeas (UK/DE/NL, 30-150 empleados).\n\nTema: cómo pienso sobre [ELIGE: qué automatizar primero / build vs buy / agents en producción / coste real de la IA].\n\nEstructura:\n- Hook de 1 línea que pare el scroll\n- Un framework claro de 3-4 pasos o principios\n- 1 mini-ejemplo de mi experiencia (Allianz, sin nombrarla: "a large insurer")\n- CTA suave (pregunta abierta)\n- 2-3 hashtags integrados naturalmente\n\nTono: senior pero accesible. Máximo 1-2 emojis. Nada de hype.',
+    img:'Modelo: FLUX.1.1 Pro (en Abacus). Estética: foto macro cinematográfica.\n\nCinematic macro photograph, dramatic and editorial. NO text, no logos, no faces.\n\nScene: overhead shot of dozens of identical matte charcoal-grey metal gears scattered on a deep indigo surface. ONE gear, glowing in vivid coral, catches a single beam of light and sits in razor-sharp focus while the grey ones fall into soft blur. Shallow depth of field, fine metal texture, tiny dust particles drifting in the light beam.\n\nLighting: dramatic low side-light, deep indigo shadows, one warm coral highlight. Palette: deep indigo (#1E1B4B) base, charcoal-grey gears, a single vivid coral (#FF7A5C) accent, a hint of warm off-white light.\n\nMood: premium, modern, quietly powerful — tech-forward editorial. Photorealistic, high detail, no illustration look.\n\nFormat: 1200x627 for LinkedIn (+ a 1:1 crop).'
+  },
+  2:{
+    title:'🎯 Martes · Caso de éxito anonimizado',
+    text:'<strong>Misión (1.5h):</strong> Escribe un <strong>case study</strong> corto y anonimizado. Estructura situación → tensión → acción → resultado (con números si puedes). Es lo que convierte lectores en leads. Publícalo y responde comentarios.',
+    prompt:'Genera un post LinkedIn en INGLÉS (200-260 palabras) tipo "case study" anonimizado, basado en mi experiencia real en automatización con IA (reformula sin nombrar Allianz, di "a large European insurer" o "a B2B SaaS team").\n\nEstructura:\n- Situation: el problema operativo (1-2 frases)\n- Tension: por qué dolía / qué costaba en horas o dinero\n- Action: qué construí (agente, automatización, flujo) y con qué stack\n- Result: el impacto con números aproximados ("~40h/semana ahorradas")\n- 1 línea de lección transferible\n- CTA suave + 2-3 hashtags\n\nTono: concreto, sin vender. Que el resultado hable.',
+    img:'Modelo: FLUX.1.1 Pro (en Abacus). Estética: foto surrealista cinematográfica.\n\nSurreal cinematic photograph, awe-inducing and editorial. NO text, no logos, no faces.\n\nScene: a side cross-section of deep indigo water. On the calm surface floats a small, plain grey paper boat. Far below, a massive structure glowing in coral is submerged and almost hidden, with god-rays of light piercing down through the water toward it. The real value lives beneath the surface.\n\nLighting: moody, volumetric light shafts. Palette: deep indigo (#1E1B4B) water warming to vivid coral (#FF7A5C) near the hidden structure, a hint of pale off-white light from above.\n\nMood: cinematic, mysterious, a sense of discovery — stops the scroll instantly. Photorealistic, high detail.\n\nFormat: 1200x627 for LinkedIn (+ a 1:1 crop).'
+  },
+  3:{
+    title:'🎯 Miércoles · Construir un activo',
+    text:'<strong>Misión (1.5h):</strong> Construye algo reutilizable que atraiga leads: un <strong>lead magnet</strong> (checklist, mini-guía) o un activo de portfolio. No es para publicar hoy — es munición para captar suscriptores y demostrar expertise.',
+    prompt:'Ayúdame a crear un lead magnet descargable para captar suscriptores entre COOs / Heads of Ops de scale-ups europeas.\n\nFormato: PDF de 1-2 páginas, en inglés.\nTítulo tentativo: "The AI Automation Audit Checklist for Scale-ups".\n\nContenido:\n- Intro de 2 frases (para quién es)\n- 10-15 preguntas de auto-diagnóstico agrupadas en 3 bloques (Procesos / Datos / Equipo)\n- 1 mini-scoring al final ("si marcaste 8+, estás listo para automatizar")\n- CTA: "Book a 20-min discovery call" + mi enlace\n\nDámelo en Markdown listo para convertir a PDF con buen diseño.'
+  },
+  4:{
+    title:'🎯 Jueves · Newsletter de la semana',
+    text:'<strong>Misión (1.5h):</strong> Escribe la <strong>newsletter</strong> semanal (deep dive de 1 tema, 600-900 palabras). Reutiliza y amplía el tema del lunes. Es tu canal directo, sin algoritmo de por medio. Envíala o prográmala.',
+    prompt:'Escribe una newsletter en INGLÉS (600-900 palabras) para mi lista de COOs / founders de scale-ups europeas.\n\nTema de esta semana: [REUTILIZA el framework del post del lunes y profundízalo].\n\nEstructura:\n- Asunto que invite a abrir (sin clickbait)\n- Apertura personal de 2-3 frases\n- Desarrollo del tema con 1 ejemplo concreto y 1 paso accionable que puedan aplicar esta semana\n- Cierre con una pregunta o invitación a responder al email\n- PD con CTA suave a discovery call\n\nTono: como escribir a un colega inteligente. Cero relleno.',
+    img:'Modelo: FLUX.1.1 Pro (en Abacus). Estética: render 3D abstracto premium.\n\nPremium abstract 3D render, Octane-quality, editorial. NO text, no logos, no faces.\n\nScene: several flowing coral ribbons emerging from a tangled, chaotic cluster on one side and resolving into a single clean, ordered straight line on the other — chaos becoming clarity. Glossy coral against soft matte indigo forms, fine reflections, gentle floating particles.\n\nLighting: soft global illumination, studio softbox glow. Palette: deep indigo (#1E1B4B) studio backdrop, vivid coral (#FF7A5C) ribbons, subtle warm off-white highlights.\n\nMood: sophisticated, calm, expensive — like a high-end design studio render. Photorealistic materials.\n\nFormat: 1200x400 wide banner.'
+  },
+  5:{
+    title:'🎯 Viernes · Tip práctico + admin negocio',
+    text:'<strong>Misión (2.5h):</strong> 1) Post de <strong>tip práctico</strong> (algo accionable, tool o automatización concreta). 2) Admin del negocio: facturas, gestoría, alta autónoma, responder mensajes de interesados. Cierra la semana con la casa en orden.',
+    prompt:'Genera un post LinkedIn en INGLÉS (180-240 palabras) tipo "tactical tip" para scale-ups europeas.\n\nTema: un truco concreto de automatización o IA que puedan implementar hoy (ej: triaje de emails con IA, un prompt reutilizable, una integración Power Automate + Claude).\n\nEstructura:\n- Hook con el beneficio concreto ("Save 5 hours/week with...")\n- El tip en 3-4 pasos numerados\n- 1 advertencia o "gotcha" que demuestre experiencia\n- CTA suave + 2-3 hashtags\n\nTono: generoso, práctico. Que puedan copiarlo y usarlo.',
+    img:'Modelo: FLUX.1.1 Pro (en Abacus). Estética: bodegón conceptual con movimiento.\n\nConceptual still-life photograph with motion, cinematic and editorial. NO text, no logos, no faces.\n\nScene: a vintage brass stopwatch resting on a deep indigo surface. Streams of glowing coral light and fine particles flow UPWARD out of it and gently reassemble in mid-air — the feeling of time being given back. Long-exposure light trails, soft floating motes.\n\nLighting: single dramatic key light, dark indigo background, gentle rim light on the brass. Palette: deep indigo (#1E1B4B) tones with luminous coral (#FF7A5C) light trails and a hint of warm off-white.\n\nMood: magical but grounded, premium, optimistic. Photorealistic, high detail, fine motion blur on the light only.\n\nFormat: 1200x627 for LinkedIn (+ a 1:1 crop).'
+  },
+  6:{
+    title:'🎯 Sábado · Bloque grande (4h)',
+    text:'<strong>Misión (4h):</strong> El entregable grande de la semana. Según la fase: montar la <strong>web personal</strong>, el <strong>toolkit consulting</strong>, un sistema (WhatsApp/inmobiliaria), o <strong>trabajo de cliente</strong> cuando empiecen a llegar. Una cosa grande, bien hecha.',
+    prompt:'Soy AI consultant freelance arrancando. Hoy tengo un bloque de 4h focused. Ayúdame a decidir y ejecutar la tarea de mayor impacto AHORA según mi fase actual:\n\nFase Q3 2026 (sin clientes aún): prioriza en este orden → (1) web personal 1 página, (2) toolkit consulting, (3) sistema WhatsApp mamá o seguimiento Venezuela, (4) lead magnet.\nFase con clientes: el trabajo del cliente SIEMPRE va primero.\n\nPregúntame en qué fase estoy y qué tengo a medias, y dame un plan de ejecución de 4h en bloques de 50 min con descansos. Empecemos.'
+  },
+  0:{
+    title:'📋 Domingo · Pipeline + planning (1h máx)',
+    text:'<strong>Misión (1h MÁXIMO):</strong> Revisa cómo va el pipeline (quién escribió, qué leads hay, qué follow-ups tocan). Planifica los temas de contenido de la semana. Define la tarea grande del próximo sábado. Y se acabó: el domingo es para vivir.',
+    prompt:'Ayúdame con mi planning semanal de freelance AI consultant (máximo 1h). Hazme estas preguntas una a una:\n\n1. ¿Llegó algún lead o mensaje esta semana? ¿Qué follow-up necesita?\n2. ¿Qué tema de framework usaré para el post del lunes y la newsletter del jueves?\n3. ¿Qué caso de éxito cuento el martes?\n4. ¿Cuál es la tarea GRANDE del próximo sábado?\n5. ¿Qué métrica reviso (posts publicados, suscriptores, conversaciones)?\n\nAl final dame un mini-plan de la semana en 5 líneas.'
+  }
+};
+
+function checkStreak(){const t=new Date().toDateString(),y=new Date(Date.now()-86400000).toDateString();if(state.lastActiveDate===t){}else if(state.lastActiveDate===y){state.streak+=1;state.lastActiveDate=t;}else{state.streak=1;state.lastActiveDate=t;}save();}
+function setGreeting(){const h=new Date().getHours();let g;if(h<6)g="Madrugada · cuida el sueño";else if(h<12)g="Buenos días";else if(h<19)g="Buenas tardes";else g="Buenas noches";document.getElementById('greeting-hi').textContent=g;}
+
+// MODES with how-to keys
+const MODES={
+  home:{desc:'<strong>5:00 levantar · 8:30 paseo · 9:00 Allianz · 21:00 cama.</strong> Bloque freelance 5:30-8:00 (cabeza fresca).',tasks:[
+    {id:'h1',title:'🌅 Levantar 5:00 · Café',key:true,time:'30min',cat:'body',metric:'vida'},
+    {id:'h2',title:'🎯 Bloque freelance 5:30-8:00',key:true,time:'2.5h',cat:'freelance',metric:'vida',how:'freelance'},
+    {id:'h3',title:'🐾 Paseo perros mañana',key:true,time:'30min',cat:'love',metric:'vida'},
+    {id:'h4',title:'🌞 Arreglarte + desayuno',time:'30min',cat:'body',metric:'vida'},
+    {id:'h5',title:'💼 Allianz 9:00-18:30',time:'jornada',cat:'work',metric:'allianz'},
+    {id:'h6',title:'🐾 Paseo mediodía',time:'30min',cat:'love',metric:'vida'},
+    {id:'h7',title:'🐾 Paseo noche',key:true,time:'45min',cat:'love',metric:'vida'},
+    {id:'h8',title:'💝 Cena con mamá',key:true,time:'30min',cat:'love',metric:'vida'},
+    {id:'h9',title:'🧘 Ducha + desconexión',time:'30min',cat:'calm',metric:'vida'},
+    {id:'h10',title:'🌙 Cama 21:00 (8h sueño)',key:true,time:'—',cat:'body',metric:'vida'}
+  ]},
+  office:{desc:'<strong>5:00 levantar · 8:00 salir · 18:30 vuelta · 21:00 cama.</strong> Freelance 5:30-7:00 antes del trayecto.',tasks:[
+    {id:'o1',title:'🌅 Levantar 5:00 · Café',key:true,time:'30min',cat:'body',metric:'vida'},
+    {id:'o2',title:'🎯 Bloque freelance 5:30-7:00',key:true,time:'1.5h',cat:'freelance',metric:'vida',how:'freelance'},
+    {id:'o3',title:'🐾 Paseo perros mañana',key:true,time:'30min',cat:'love',metric:'vida'},
+    {id:'o4',title:'🌞 Arreglarte + desayuno',time:'30min',cat:'body',metric:'vida'},
+    {id:'o5',title:'🚇 Trayecto oficina',time:'1h',cat:'work',metric:'allianz'},
+    {id:'o6',title:'💼 Allianz oficina 9:00-18:30',key:true,time:'jornada',cat:'work',metric:'allianz'},
+    {id:'o7',title:'🚇 Trayecto vuelta',time:'1h',cat:'work',metric:'allianz'},
+    {id:'o8',title:'🐾 Paseo perros noche',key:true,time:'45min',cat:'love',metric:'vida'},
+    {id:'o9',title:'💝 Cena con mamá',key:true,time:'30min',cat:'love',metric:'vida'},
+    {id:'o10',title:'🧘 Ducha 30 min',time:'30min',cat:'calm',metric:'vida'},
+    {id:'o11',title:'🌙 Cama 21:00',key:true,time:'—',cat:'body',metric:'vida'}
+  ]},
+  saturday:{desc:'<strong>5:30-6:00 levantar · bloque grande 6:00-10:00 (4h).</strong> Tu día más productivo.',tasks:[
+    {id:'s1',title:'🌅 Levantar 5:30-6:00',key:true,time:'—',cat:'body',metric:'vida'},
+    {id:'s2',title:'🎯 BLOQUE GRANDE 6:00-10:00',key:true,time:'4h',cat:'freelance',metric:'vida',how:'freelance'},
+    {id:'s3',title:'🐾 Paseo LARGO perros',key:true,time:'45min',cat:'love',metric:'vida'},
+    {id:'s4',title:'🥗 Comer con familia',time:'1h',cat:'love',metric:'vida'},
+    {id:'s5',title:'🤸 Calistenia o ejercicio',key:true,time:'1h',cat:'body',metric:'vida'},
+    {id:'s6',title:'🐾 Paseo tarde',time:'30min',cat:'love',metric:'vida'},
+    {id:'s7',title:'✨ Plan amigos / tiempo personal',time:'flex',cat:'calm',metric:'vida'},
+    {id:'s8',title:'🐾 Paseo noche',time:'30min',cat:'love',metric:'vida'},
+    {id:'s9',title:'🧘 Ducha · cama 22:00-22:30',time:'30min',cat:'calm',metric:'vida'}
+  ]},
+  sunday:{desc:'<strong>Permiso para NO ser productiva.</strong> Solo perros + mamá + 1h planning.',tasks:[
+    {id:'su1',title:'☀️ Levantar tranquila',time:'—',cat:'body',metric:'vida'},
+    {id:'su2',title:'🐾 Paseo largo tranquilo',key:true,time:'45min',cat:'love',metric:'vida'},
+    {id:'su3',title:'📋 1h MÁXIMO planning semana',key:true,time:'1h',cat:'freelance',metric:'vida'},
+    {id:'su4',title:'💃 Baile o movimiento',time:'30min',cat:'body',metric:'vida'},
+    {id:'su5',title:'💝 Tiempo con mamá',key:true,time:'1h+',cat:'love',metric:'vida'},
+    {id:'su6',title:'🐾 Paseo tarde',time:'30min',cat:'love',metric:'vida'},
+    {id:'su7',title:'📵 Sin pantallas 1h antes dormir',time:'—',cat:'calm',metric:'vida'},
+    {id:'su8',title:'🌙 Cama 22:00-22:30',key:true,time:'—',cat:'body',metric:'vida'}
+  ]}
+};
+function autoMode(){const d=new Date().getDay();if(d===0)return'sunday';if(d===6)return'saturday';if(d===1||d===5)return'home';return'office';}
+function setMode(m){state.currentMode=m;save();renderMode();}
+function renderMode(){const m=state.currentMode==='auto'?autoMode():state.currentMode;document.querySelectorAll('.mode-tab').forEach(t=>t.classList.toggle('active',t.dataset.mode===m));document.getElementById('mode-desc').innerHTML=MODES[m].desc;renderTasks(m);updateMetrics();}
+function tk(){return new Date().toDateString();}
+function getCat(c){return{'body':'cuerpo','love':'amor','work':'allianz','freelance':'freelance','calm':'calma'}[c]||c;}
+function renderTasks(m){
+  const c=document.getElementById('today-tasks'),done=state.tasksCompleted[tk()]||{};
+  // Add planned tasks from yesterday's night journal
+  let extraTasks = [];
+  const y=new Date(Date.now()-86400000).toDateString();
+  if(state.cierres[y]&&state.cierres[y].night&&state.cierres[y].night.tasks){
+    extraTasks=state.cierres[y].night.tasks.map((t,i)=>({id:'plan'+i,title:'📌 '+t.task,time:t.time||'',cat:'freelance',metric:'vida',planned:true}));
+  }
+  const allTasks=[...extraTasks,...MODES[m].tasks];
+  c.innerHTML=allTasks.map(t=>{
+    const d=done[t.id];
+    const how=t.how==='freelance'?FREELANCE_PLAN[new Date().getDay()]:(t.how?PROMPTS[t.how]:null);
+    return`<div class="task ${d?'done':''} ${t.key?'key':''} ${how?'has-how':''}" id="task-${t.id}">
+      <div class="task-main" onclick="toggleTask('${t.id}')">
+        <div class="checkbox ${d?'checked':''}"></div>
+        <div class="task-body"><div class="task-title">${t.title}</div>
+        ${t.how==='freelance'&&how?`<div class="task-mission">${how.title}</div>`:''}
+        <div class="task-meta">${t.time?`<span class="task-time">${t.time}</span>`:''}<span class="task-tag ${t.cat}">${getCat(t.cat)}</span>${t.key?'<span class="task-tag key">clave</span>':''}</div></div>
+      </div>
+      ${how?`<div class="task-how-toggle" onclick="toggleHow('${t.id}')">💡 Cómo hacerlo ›</div><div class="task-how" id="how-${t.id}"><div class="task-how-inner"><strong>${how.title}</strong><br>${how.text}${how.prompt?`<div class="task-how-prompt" id="prompt-${t.id}">${how.prompt}</div><button class="copy-btn" onclick="copyP('${t.id}',this)">Copiar prompt</button>`:''}${how.img?`<div style="font-size:11px;font-weight:600;color:var(--yellow-deep);margin-top:14px;margin-bottom:4px">🎨 Imagen para el post · Abacus (FLUX)</div><div class="task-how-prompt" id="img-${t.id}">${how.img}</div><button class="copy-btn" onclick="copyImg('${t.id}',this)">Copiar prompt de imagen</button>`:''}</div></div>`:''}
+    </div>`;
+  }).join('');
+}
+function toggleTask(id){const k=tk();if(!state.tasksCompleted[k])state.tasksCompleted[k]={};state.tasksCompleted[k][id]=!state.tasksCompleted[k][id];save();renderMode();}
+function toggleHow(id){document.getElementById('how-'+id).classList.toggle('open');}
+function copyP(id,btn){const t=document.getElementById('prompt-'+id).textContent;navigator.clipboard.writeText(t).then(()=>{btn.textContent='Copiado ✓';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copiar prompt';btn.classList.remove('copied');},2000);}).catch(()=>{});}
+function copyImg(id,btn){const t=document.getElementById('img-'+id).textContent;navigator.clipboard.writeText(t).then(()=>{btn.textContent='Copiado ✓';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copiar prompt de imagen';btn.classList.remove('copied');},2000);}).catch(()=>{});}
+
+function calcMetrics(date){const m=state.currentMode==='auto'?autoMode():state.currentMode;const done=state.tasksCompleted[date||tk()]||{};let aD=0,aT=0,vD=0,vT=0;MODES[m].tasks.forEach(t=>{if(t.metric==='allianz'){aT++;if(done[t.id])aD++;}else{vT++;if(done[t.id])vD++;}});return{allianz:aT?Math.round(aD/aT*100):0,vida:vT?Math.round(vD/vT*100):0};}
+function updateMetrics(){const m=calcMetrics();document.getElementById('metric-allianz-fill').style.width=Math.min(100,m.allianz)+'%';document.getElementById('metric-allianz-pct').textContent=m.allianz+'%';document.getElementById('metric-vida-fill').style.width=Math.min(100,m.vida)+'%';document.getElementById('metric-vida-pct').textContent=m.vida+'%';const over=m.allianz>m.vida+30;document.getElementById('metric-allianz-fill').classList.toggle('over',over);document.getElementById('metric-allianz-pct').classList.toggle('over',over);document.getElementById('streak-num').textContent=state.streak;}
+
+function logSleep(){const t=document.getElementById('sleep-time').value;if(!t)return;state.lastSleep=t;save();document.getElementById('sleep-current').innerHTML=`Anoche: <strong>${t}</strong> ✓`;toast('🌙','Sueño registrado','8h hacen la diferencia.');}
+function loadSleep(){if(state.lastSleep)document.getElementById('sleep-current').innerHTML=`Anoche: <strong>${state.lastSleep}</strong> ✓`;}
+
+// JOURNAL
+function switchJournal(t){document.getElementById('jtab-work').classList.toggle('active',t==='work');document.getElementById('jtab-night').classList.toggle('active',t==='night');document.getElementById('journal-work').style.display=t==='work'?'block':'none';document.getElementById('journal-night').style.display=t==='night'?'block':'none';}
+function buildMood(cid,type){const c=document.getElementById(cid);c.innerHTML='';const e=type==='work'?['😔','😐','🙂','😊','🤩']:['😴','😐','🙂','😊','✨'];for(let i=1;i<=5;i++){const b=document.createElement('div');b.className='mood-btn';b.dataset.mood=i;b.textContent=e[i-1];b.onclick=()=>{c.querySelectorAll('.mood-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');};c.appendChild(b);}}
+function addNightTask(){const c=document.getElementById('night-tasks');const r=document.createElement('div');r.className='task-input-row';r.innerHTML='<input class="task-input" placeholder="Tarea..." data-field="task"><input class="task-time-input" placeholder="HH:MM" data-field="time"><button class="task-input-remove" onclick="this.parentElement.remove()">×</button>';c.appendChild(r);}
+function saveWork(){const k=tk();if(!state.cierres[k])state.cierres[k]={};const mo=document.querySelector('#work-mood-row .selected');state.cierres[k].work={mood:mo?parseInt(mo.dataset.mood):null,done:document.getElementById('work-done').value,priorities:Array.from(document.querySelectorAll('.wp')).map(i=>i.value).filter(Boolean),ts:new Date().toISOString()};save();document.getElementById('jtab-work').classList.add('done');toast('💼','Cierre Allianz guardado','Mañana arrancas con la cabeza clara.');}
+function saveNight(){const k=tk();if(!state.cierres[k])state.cierres[k]={};const mo=document.querySelector('#night-mood-row .selected');const tasks=[];document.querySelectorAll('#night-tasks .task-input-row').forEach(r=>{const ta=r.querySelector('[data-field="task"]').value,ti=r.querySelector('[data-field="time"]').value;if(ta)tasks.push({task:ta,time:ti||'09:00'});});state.cierres[k].night={mood:mo?parseInt(mo.dataset.mood):null,gratitude:document.getElementById('night-gratitude').value,body:document.getElementById('night-body').value,tasks:tasks,ts:new Date().toISOString()};save();document.getElementById('jtab-night').classList.add('done');if(tasks.length>0)exportICS(tasks);else toast('🌙','Cierre noche guardado','Descansa bien.');}
+
+function exportICS(tasks){const t=new Date();t.setDate(t.getDate()+1);const ds=`${t.getFullYear()}${String(t.getMonth()+1).padStart(2,'0')}${String(t.getDate()).padStart(2,'0')}`;let ics='BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Ivonne//ES\nCALSCALE:GREGORIAN\n';tasks.forEach((tk,i)=>{const[h,m]=(tk.time||'09:00').split(':');const eh=String(parseInt(h)+1).padStart(2,'0');ics+=`BEGIN:VEVENT\nUID:iv-${ds}-${i}@app\nDTSTAMP:${ds}T120000Z\nDTSTART:${ds}T${h.padStart(2,'0')}${m.padStart(2,'0')}00\nDTEND:${ds}T${eh}${m.padStart(2,'0')}00\nSUMMARY:${tk.task.replace(/[,;\\]/g,'')}\nEND:VEVENT\n`;});ics+='END:VCALENDAR';const b=new Blob([ics],{type:'text/calendar'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=`manana-${ds}.ics`;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(u),1000);toast('📅','Calendario exportado',`${tasks.length} tareas. Toca el archivo descargado para abrirlo en Calendario.`);}
+
+function renderTomorrow(){const y=new Date(Date.now()-86400000).toDateString();const c=state.cierres[y];if(c&&c.night&&c.night.tasks&&c.night.tasks.length>0){document.getElementById('tomorrow-preview').style.display='block';document.getElementById('tomorrow-tasks').innerHTML=c.night.tasks.map(t=>`<div class="tomorrow-task"><span>${t.task}</span><span class="tomorrow-task-time">${t.time}</span></div>`).join('');}else document.getElementById('tomorrow-preview').style.display='none';}
+
+// QUARTERS
+const Q={'q3-2026':{quarter:'Q3 2026',title:'Fundación + sistemas base',status:'current',objective:'Salir del agujero mensual. Stack base. Contenido inbound EN. Nombre marca. WhatsApp mamá + seguimiento Venezuela.',badge:'€1.500/mes',kpis:[{label:'Alta autónoma RETA',target:'Junio'},{label:'Nombre marca + dominio',target:'Junio'},{label:'Newsletter suscriptores',target:'30-80'},{label:'Posts LinkedIn EN',target:'20+'},{label:'Casa Venezuela',target:'Q3'},{label:'WhatsApp mamá',target:'Julio'}]},'q4-2026':{quarter:'Q4 2026',title:'Primeros clientes + operación',status:'locked',objective:'1-2 clientes inbound. Imágenes con Abacus + web. Aleyda €400.',badge:'€2.000/mes',kpis:[{label:'Clientes activos',target:'1-2'},{label:'Web personal',target:'Octubre'},{label:'Operación',target:'23 Oct'},{label:'Aleyda',target:'€400/mes'}]},'q1-2027':{quarter:'Q1 2027',title:'Tarifa premium UK/DE',status:'locked',objective:'Tarifa €100-110/h. Toolkit full. Preply.',badge:'€3.000/mes',kpis:[{label:'Clientes',target:'2-3'},{label:'Tarifa',target:'€100-110/h'},{label:'Aleyda',target:'€500/mes'}]},'q2-2027':{quarter:'Q2 2027',title:'PawBooking MVP',status:'locked',objective:'Lanzar PawBooking. Venezuela 12 meses confirmado.',badge:'€3.500/mes',kpis:[{label:'PawBooking live',target:'Mayo'},{label:'Venezuela',target:'12 meses'}]},'q3-2027':{quarter:'Q3 2027',title:'Tarifa €130-140/h',status:'locked',objective:'Cliente recurrente. PawBooking €500-1.000.',badge:'€4.500/mes',kpis:[{label:'Tarifa',target:'€130-140/h'},{label:'Cliente recurrente',target:'1'}]},'q4-2027':{quarter:'Q4 2027',title:'Cierre €70K · empuje €80K',status:'locked',objective:'Cerrar 2027 mín €70K. Deuda mínimos. Aleyda digno.',badge:'META 🏆',kpis:[{label:'Total neto',target:'€70-80K'},{label:'Deuda',target:'<€8.000'},{label:'Aleyda',target:'€600-700/mes'}]}};
+function renderQ(k){const q=Q[k];document.getElementById('quarters-content').innerHTML=`<div class="quarter ${q.status}"><div class="quarter-header"><div><div class="quarter-q">${q.quarter}</div><div class="quarter-title">${q.title}</div></div><div class="quarter-badge">${q.badge}</div></div><div class="quarter-objective">${q.objective}</div><div class="kpi-list">${q.kpis.map(x=>`<div class="kpi-item"><span class="kpi-label">${x.label}</span><span class="kpi-target">${x.target}</span></div>`).join('')}</div></div>`;}
+document.querySelectorAll('.phase-tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.phase-tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');renderQ(t.dataset.q);}));
+
+// GOALS
+function renderGoals(){const s=(id,v,m)=>{document.getElementById(id+'-fill').style.width=Math.min(100,v/m*100)+'%';document.getElementById(id+'-current').textContent=v.toLocaleString('es-ES');};s('goal-70k',state.goals['70k'],70000);document.getElementById('goal-80k-fill').style.width=Math.min(100,state.goals['70k']/80000*100)+'%';document.getElementById('goal-80k-current').textContent=state.goals['70k'].toLocaleString('es-ES');s('goal-op',state.goals['op'],13500);s('goal-debt',state.goals['debt'],20000);document.getElementById('goal-aleyda-fill').style.width=Math.min(100,state.goals['aleyda']/600*100)+'%';document.getElementById('goal-aleyda-current').textContent=state.goals['aleyda'];s('goal-venezuela',state.goals['venezuela'],10800);}
+function updateGoal(t){state.currentInput=t;const ti={'70k':'Factura cobrada (neto)','op':'Reservado operación','debt':'Pago extra deuda','aleyda':'Nuevo sueldo Aleyda (€/mes)','venezuela':'Mes alquiler (€)'};document.getElementById('input-title').textContent=ti[t];document.getElementById('input-value').value='';document.getElementById('input-modal').classList.add('show');setTimeout(()=>document.getElementById('input-value').focus(),100);}
+function saveInput(){const v=parseFloat(document.getElementById('input-value').value);if(!v||v<=0){closeModal('input-modal');return;}const t=state.currentInput;if(t==='aleyda'){state.goals['aleyda']=v;toast('💝','Aleyda actualizado','Cada euro llega a su hija.');}else{state.goals[t]+=v;if(t==='70k'){state.freelanceMonth=Math.min(state.freelanceMonth+v/12,5000);toast('💰','Factura registrada',`+€${v} hacia €70K.`);}else if(t==='op')toast('🏥','Operación más cerca','Una preocupación menos.');else if(t==='debt')toast('💳','Deuda más baja','Libera meses futuros.');else if(t==='venezuela')toast('🏠','Venezuela cobrado','Ingreso pasivo.');}save();renderGoals();closeModal('input-modal');}
+
+// MOOD CHARTS
+let currentFilter='daily';
+function setFilter(f){currentFilter=f;document.querySelectorAll('.filter-tab').forEach(t=>t.classList.toggle('active',t.dataset.filter===f));renderCharts();}
+function getDatesForFilter(){const dates=[];const now=new Date();let count,step;if(currentFilter==='daily'){count=7;}else if(currentFilter==='weekly'){count=4;}else if(currentFilter==='monthly'){count=6;}else{count=4;}
+  if(currentFilter==='daily'){for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);dates.push({label:['D','L','M','X','J','V','S'][d.getDay()],dates:[d.toDateString()]});}}
+  else if(currentFilter==='weekly'){for(let w=3;w>=0;w--){const wd=[];for(let i=0;i<7;i++){const d=new Date(now);d.setDate(now.getDate()-(w*7+i));wd.push(d.toDateString());}dates.push({label:'S'+(4-w),dates:wd});}}
+  else if(currentFilter==='monthly'){const ms=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];for(let m=5;m>=0;m--){const md=new Date(now.getFullYear(),now.getMonth()-m,1);const dd=[];const daysInM=new Date(md.getFullYear(),md.getMonth()+1,0).getDate();for(let i=1;i<=daysInM;i++){dd.push(new Date(md.getFullYear(),md.getMonth(),i).toDateString());}dates.push({label:ms[md.getMonth()],dates:dd});}}
+  else{const qs=['Q1','Q2','Q3','Q4'];for(let q=0;q<4;q++){dates.push({label:qs[q],dates:[]});}}
+  return dates;}
+function avgMetricForDates(dateArr){let aSum=0,aCount=0,vSum=0,vCount=0;dateArr.forEach(ds=>{const done=state.tasksCompleted[ds];if(done){const m=autoMode();let aD=0,aT=0,vD=0,vT=0;MODES[m].tasks.forEach(t=>{if(t.metric==='allianz'){aT++;if(done[t.id])aD++;}else{vT++;if(done[t.id])vD++;}});if(aT){aSum+=aD/aT*100;aCount++;}if(vT){vSum+=vD/vT*100;vCount++;}}});return{allianz:aCount?Math.round(aSum/aCount):0,vida:vCount?Math.round(vSum/vCount):0};}
+function avgMoodForDates(dateArr){let wS=0,wC=0,nS=0,nC=0;dateArr.forEach(ds=>{const c=state.cierres[ds];if(c){if(c.work&&c.work.mood){wS+=c.work.mood;wC++;}if(c.night&&c.night.mood){nS+=c.night.mood;nC++;}}});return{work:wC?(wS/wC):0,night:nC?(nS/nC):0};}
+function renderCharts(){
+  const groups=getDatesForFilter();
+  const balanceData=groups.map(g=>({label:g.label,...avgMetricForDates(g.dates)}));
+  const moodData=groups.map(g=>({label:g.label,...avgMoodForDates(g.dates)}));
+  // Balance chart
+  let bh='';balanceData.forEach(d=>{bh+=`<div class="chart-bar-group"><div class="chart-bars"><div class="chart-bar allianz" style="height:${d.allianz}%"></div><div class="chart-bar vida" style="height:${d.vida}%"></div></div><div class="chart-label">${d.label}</div></div>`;});
+  document.getElementById('balance-chart').innerHTML=bh;
+  const avgA=Math.round(balanceData.reduce((s,d)=>s+d.allianz,0)/balanceData.length)||0;
+  const avgV=Math.round(balanceData.reduce((s,d)=>s+d.vida,0)/balanceData.length)||0;
+  document.getElementById('balance-avg').innerHTML=`<div class="chart-avg-item"><div class="chart-avg-val">${avgA}%</div><div class="chart-avg-lbl">Allianz prom</div></div><div class="chart-avg-item"><div class="chart-avg-val">${avgV}%</div><div class="chart-avg-lbl">Vida prom</div></div>`;
+  // Mood chart
+  let mh='';moodData.forEach(d=>{mh+=`<div class="chart-bar-group"><div class="chart-bars"><div class="chart-bar mood-work" style="height:${d.work/5*100}%"></div><div class="chart-bar mood-night" style="height:${d.night/5*100}%"></div></div><div class="chart-label">${d.label}</div></div>`;});
+  document.getElementById('mood-chart').innerHTML=mh;
+  const avgMW=(moodData.reduce((s,d)=>s+d.work,0)/moodData.filter(d=>d.work>0).length||0).toFixed(1);
+  const avgMN=(moodData.reduce((s,d)=>s+d.night,0)/moodData.filter(d=>d.night>0).length||0).toFixed(1);
+  document.getElementById('mood-avg').innerHTML=`<div class="chart-avg-item"><div class="chart-avg-val">${avgMW}</div><div class="chart-avg-lbl">Allianz prom</div></div><div class="chart-avg-item"><div class="chart-avg-val">${avgMN}</div><div class="chart-avg-lbl">Noche prom</div></div>`;
+}
+
+// MONEY
+function getMonthKey(d){d=d||new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;}
+function renderMoney(){
+  const now=new Date();const mk=getMonthKey();const day=now.getDate();
+  const ms=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const rem=document.getElementById('money-reminder');
+  if(day>=28){rem.className='money-reminder active';rem.innerHTML=`✅ <strong>Hoy es día ${day}</strong> — momento ideal para registrar el mes de ${ms[now.getMonth()]}.`;}
+  else{const daysLeft=28-day;rem.className='money-reminder';rem.innerHTML=`📅 Recordatorio: registra ingresos y egresos el <strong>día 28</strong> (faltan ${daysLeft} días). Puedes adelantarlo si quieres.`;}
+  const cur=state.money[mk]||{income:0,expense:0};
+  document.getElementById('m-income').textContent=cur.income.toLocaleString('es-ES');
+  document.getElementById('m-expense').textContent=cur.expense.toLocaleString('es-ES');
+  const net=cur.income-cur.expense;
+  document.getElementById('m-net').textContent=net.toLocaleString('es-ES');
+  document.getElementById('m-month-label').textContent=ms[now.getMonth()];
+  document.getElementById('m-net-label').textContent=net>=0?'✓ positivo':'en negativo';
+  document.getElementById('input-income').value=cur.income||'';
+  document.getElementById('input-expense').value=cur.expense||'';
+  // history
+  const keys=Object.keys(state.money).sort().slice(-6);
+  let mh='';const maxAbs=Math.max(...keys.map(k=>Math.abs(state.money[k].income-state.money[k].expense)),1);
+  keys.forEach(k=>{const m=state.money[k];const net=m.income-m.expense;const h=Math.abs(net)/maxAbs*100;const mn=k.split('-')[1];mh+=`<div class="month-bar-group"><div class="month-bar ${net>=0?'net-pos':'net-neg'}" style="height:${h}%"></div><div class="month-label">${mn}</div></div>`;});
+  document.getElementById('money-history').innerHTML=mh||'<div style="font-size:12px;color:var(--ink-mute);text-align:center;width:100%">Aún sin meses registrados</div>';
+}
+function saveMoneyMonth(){const inc=parseFloat(document.getElementById('input-income').value)||0;const exp=parseFloat(document.getElementById('input-expense').value)||0;const mk=getMonthKey();state.money[mk]={income:inc,expense:exp};save();renderMoney();const net=inc-exp;toast(net>=0?'💚':'💛','Mes guardado',net>=0?`Neto +€${net.toLocaleString('es-ES')}. Vas bien.`:`Neto €${net.toLocaleString('es-ES')}. Mes ajustado, sigue.`);}
+
+// NAV
+document.querySelectorAll('.nav-item').forEach(i=>i.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));i.classList.add('active');document.getElementById('page-'+i.dataset.page).classList.add('active');window.scrollTo(0,0);if(i.dataset.page==='mood')renderCharts();if(i.dataset.page==='money')renderMoney();}));
+
+function toast(e,t,x){document.getElementById('toast-emoji').textContent=e;document.getElementById('toast-title').textContent=t;document.getElementById('toast-text').textContent=x;document.getElementById('toast-modal').classList.add('show');}
+function closeModal(id){document.getElementById(id).classList.remove('show');}
+function showInstall(){const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;const sa=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;if(ios&&!sa)setTimeout(()=>document.getElementById('install-hint').classList.add('show'),2000);}
+
+function init(){
+  load();checkStreak();setGreeting();
+  if(state.currentMode==='auto')state.currentMode=autoMode();
+  renderMode();renderQ('q3-2026');renderGoals();loadSleep();renderTomorrow();
+  buildMood('work-mood-row','work');buildMood('night-mood-row','night');
+  showInstall();
+  // mark journals done today
+  const c=state.cierres[tk()];if(c){if(c.work)document.getElementById('jtab-work').classList.add('done');if(c.night)document.getElementById('jtab-night').classList.add('done');}
+}
+document.addEventListener('DOMContentLoaded',init);
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show');}));
+document.getElementById('input-value').addEventListener('keypress',e=>{if(e.key==='Enter')saveInput();});
+</script>
+</body>
+</html>
